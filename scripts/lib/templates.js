@@ -31,6 +31,7 @@ function compilePages(directory) {
 export function createTemplates(root) {
   Handlebars.registerHelper('asset', (file) => `/assets/${file}`);
   Handlebars.registerHelper('postUrl', (slug) => `/posts/${slug}/`);
+  Handlebars.registerHelper('eq', (left, right) => left === right);
   Handlebars.registerHelper('formatDate', (date) => DATES.format(new Date(`${date}T00:00:00Z`)));
   Handlebars.registerHelper('currentYear', () => new Date().getFullYear());
 

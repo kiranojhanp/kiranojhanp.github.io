@@ -17,6 +17,11 @@
 
   --measure: 38rem;
 
+  --sun-opacity: 0;
+  --sun-rotate: -90deg;
+  --moon-opacity: 1;
+  --moon-rotate: 0deg;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -31,6 +36,11 @@ html[data-theme="dark"] {
   --accent-soft: #16212a;
   --code-bg: #191918;
   --selection: #22303c;
+
+  --sun-opacity: 1;
+  --sun-rotate: 0deg;
+  --moon-opacity: 0;
+  --moon-rotate: 90deg;
 }
 
 /* Without JavaScript no data-theme is set, so follow the OS here instead. */
@@ -46,5 +56,10 @@ html[data-theme="dark"] {
     --accent-soft: #16212a;
     --code-bg: #191918;
     --selection: #22303c;
+
+    --sun-opacity: 1;
+    --sun-rotate: 0deg;
+    --moon-opacity: 0;
+    --moon-rotate: 90deg;
   }
 }

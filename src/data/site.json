@@ -12,7 +12,7 @@
     "Outside client work, I build open-source tools and explore ideas around developer experience. I hold a Master of Information Technology from Kaplan and a first-class BSc in Computing and IT."
   ],
   "nav": [
-    { "label": "Writing", "href": "/writing/" },
+    { "label": "Writing", "href": "/writing/", "section": "writing" },
     { "label": "GitHub", "href": "https://github.com/kiranojhanp" },
     { "label": "Consulting", "href": "mailto:kiranojha1226@gmail.com?subject=Engineering%20consulting" }
   ]

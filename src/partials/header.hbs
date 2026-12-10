@@ -2,7 +2,7 @@
   <a class="wordmark" href="/">{{site.name}}</a>
   <nav class="site-nav" aria-label="Main">
     {{#each site.nav}}
-      <a href="{{href}}">{{label}}</a>
+      <a href="{{href}}"{{#if section}}{{#if (eq section @root.currentSection)}} aria-current="page"{{/if}}{{/if}}>{{label}}</a>
     {{/each}}
     {{> theme-toggle}}
   </nav>

@@ -9,13 +9,18 @@
 html {
   background-color: var(--bg);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
 }
 
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--sans);
@@ -52,6 +57,11 @@ svg {
   max-width: 100%;
 }
 
+a,
+button {
+  touch-action: manipulation;
+}
+
 button {
   padding: 0;
   border: 0;
@@ -59,6 +69,8 @@ button {
   color: inherit;
   font: inherit;
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 time {
@@ -98,11 +110,15 @@ time {
   color: var(--bg);
   font-size: 0.8125rem;
   transform: translateY(-200%);
-  transition: transform 160ms var(--ease-out);
 }
 
 .skip-link:focus-visible {
   transform: translateY(0);
+}
+
+/* Focused programmatically by the skip link, so it should not draw a ring. */
+main:focus {
+  outline: none;
 }
 
 /* Enabled after first paint so the initial render never animates. */
@@ -113,8 +129,7 @@ html.theme-ready body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.theme-ready body,
-  .skip-link {
+  html.theme-ready body {
     transition: none;
   }
 }

@@ -18,7 +18,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 2rem 0 3.5rem;
+  padding: calc(2rem + env(safe-area-inset-top, 0px)) 0 3.5rem;
 }
 
 .wordmark {
@@ -41,12 +41,21 @@ main {
   transition: color 150ms var(--ease-out);
 }
 
+.site-nav a[aria-current="page"] {
+  color: var(--fg);
+}
+
+.site-nav a:active,
+.more a:active,
+.back a:active {
+  opacity: 0.55;
+}
+
 /* Theme toggle */
 
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   width: 1.75rem;
   height: 1.75rem;
   margin-right: -0.3rem;
@@ -62,30 +71,23 @@ main {
 }
 
 .theme-toggle .icon {
+  grid-area: 1 / 1;
   width: 0.9375rem;
   height: 0.9375rem;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
-.theme-toggle .icon-sun {
-  display: none;
+/* The two icons share one cell; tokens.css decides which one is showing. */
+.icon-sun {
+  opacity: var(--sun-opacity);
+  transform: rotate(var(--sun-rotate));
 }
 
-html[data-theme="dark"] .theme-toggle .icon-sun {
-  display: block;
-}
-
-html[data-theme="dark"] .theme-toggle .icon-moon {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .theme-toggle .icon-sun {
-    display: block;
-  }
-
-  html:not([data-theme]) .theme-toggle .icon-moon {
-    display: none;
-  }
+.icon-moon {
+  opacity: var(--moon-opacity);
+  transform: rotate(var(--moon-rotate));
 }
 
 /* Intro */
@@ -153,6 +155,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .row-meta {
@@ -190,6 +194,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 .post-meta {
@@ -208,6 +213,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
 .prose {
   overflow-wrap: break-word;
+}
+
+.prose p {
+  text-wrap: pretty;
 }
 
 .prose > * + * {
@@ -333,7 +342,7 @@ html[data-theme="dark"] .shiki span {
   flex-shrink: 0;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 4.5rem 0 2rem;
+  padding: 4.5rem 0 calc(2rem + env(safe-area-inset-bottom, 0px));
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -365,7 +374,8 @@ html[data-theme="dark"] .shiki span {
 
 @media (prefers-reduced-motion: reduce) {
   .row,
-  .theme-toggle {
+  .theme-toggle,
+  .theme-toggle .icon {
     transition: none;
   }
 

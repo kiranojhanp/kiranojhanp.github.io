@@ -70,9 +70,14 @@ function loadSite(root) {
 
   if (!Array.isArray(loaded.nav)) fail(relative, '"nav" must be an array');
   loaded.nav = loaded.nav.map((link, index) => {
-    requiredString(link, 'label', `${relative} nav[${index}]`);
-    requiredString(link, 'href', `${relative} nav[${index}]`);
-    return { label: link.label, href: link.href };
+    const where = `${relative} nav[${index}]`;
+    requiredString(link, 'label', where);
+    requiredString(link, 'href', where);
+    const section = link.section ?? null;
+    if (section !== null && typeof section !== 'string') {
+      fail(where, '"section" must be a string when present');
+    }
+    return { label: link.label, href: link.href, section };
   });
 
   return loaded;

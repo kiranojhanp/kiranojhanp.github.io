@@ -5,6 +5,8 @@
   if (!button) return;
 
   var system = window.matchMedia('(prefers-color-scheme: dark)');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var CHROME = { light: '#fafafa', dark: '#0d0d0c' };
 
   function current() {
     return root.dataset.theme || (system.matches ? 'dark' : 'light');
@@ -22,6 +24,7 @@
     root.dataset.theme = theme;
     button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    if (meta) meta.setAttribute('content', CHROME[theme]);
   }
 
   button.addEventListener('click', function () {
