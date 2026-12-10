@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .badge { fill: #8db2ce; }
+      .mark { stroke: #0d0d0c; }
+    }
+  </style>
+  <rect class="badge" width="32" height="32" rx="8" fill="#3f6280" />
+  <path class="mark" d="M10 9v14M21 9l-9 7 9 7" fill="none" stroke="#fafafa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

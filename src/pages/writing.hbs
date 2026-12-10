@@ -1,0 +1,13 @@
+<header class="page-head">
+  <h1 class="page-title">Writing</h1>
+</header>
+
+{{#if posts.length}}
+<ul class="rows">
+  {{#each posts}}
+  {{> post-item}}
+  {{/each}}
+</ul>
+{{else}}
+<p class="empty">Nothing published yet.</p>
+{{/if}}

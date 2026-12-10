@@ -1,0 +1,30 @@
+<h1 class="sr-only">{{site.name}} — {{site.role}}</h1>
+
+<section class="intro" aria-label="About">
+  {{#each site.intro}}
+  <p>{{this}}</p>
+  {{/each}}
+</section>
+
+{{#if work.length}}
+<section class="block" aria-labelledby="work-heading">
+  <h2 class="label" id="work-heading">Selected work</h2>
+  <ul class="rows">
+    {{#each work}}
+    {{> work-item}}
+    {{/each}}
+  </ul>
+</section>
+{{/if}}
+
+{{#if latestPosts.length}}
+<section class="block" aria-labelledby="writing-heading">
+  <h2 class="label" id="writing-heading">Writing</h2>
+  <ul class="rows">
+    {{#each latestPosts}}
+    {{> post-item}}
+    {{/each}}
+  </ul>
+  <p class="more"><a href="/writing/">All posts</a></p>
+</section>
+{{/if}}

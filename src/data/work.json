@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Yeti",
+    "description": "A small schema language compiler with PostgreSQL and SQLite output",
+    "url": "https://github.com/kiranojhanp/yeti",
+    "type": "open source"
+  },
+  {
+    "name": "pgbuddy",
+    "description": "A chainable PostgreSQL query builder for TypeScript",
+    "url": "https://github.com/kiranojhanp/pgbuddy",
+    "type": "open source"
+  },
+  {
+    "name": "signalry",
+    "description": "A lightweight signal reactivity library and store",
+    "url": "https://github.com/kiranojhanp/signalry",
+    "type": "open source"
+  },
+  {
+    "name": "prapti",
+    "description": "A type-safe HTTP client with runtime schema validation",
+    "url": "https://github.com/kiranojhanp/prapti",
+    "type": "open source"
+  }
+]
