@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
   <meta name="author" content="{{site.name}}">
@@ -20,6 +21,7 @@
   <link rel="stylesheet" href="{{asset "css/base.css"}}">
   <link rel="stylesheet" href="{{asset "css/components.css"}}">
   <script>{{{themeInit}}}</script>
+  <noscript><style>.theme-toggle { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

@@ -8,14 +8,13 @@
   --muted: #6a6a65;
   --rule: #e3e3dd;
   --accent: #3f6280;
-  --accent-soft: #e8eef3;
   --code-bg: #f1f1ec;
   --selection: #dce5ec;
 
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
-  --measure: 38rem;
+  --measure: 34rem;
 
   --sun-opacity: 0;
   --sun-rotate: -90deg;
@@ -33,7 +32,6 @@ html[data-theme="dark"] {
   --muted: #918f88;
   --rule: #252523;
   --accent: #8db2ce;
-  --accent-soft: #16212a;
   --code-bg: #191918;
   --selection: #22303c;
 
@@ -53,7 +51,6 @@ html[data-theme="dark"] {
     --muted: #918f88;
     --rule: #252523;
     --accent: #8db2ce;
-    --accent-soft: #16212a;
     --code-bg: #191918;
     --selection: #22303c;
 

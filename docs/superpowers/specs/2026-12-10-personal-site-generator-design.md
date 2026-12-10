@@ -197,8 +197,8 @@ swapping to plain `<pre>` is a one-file change in `lib/markdown.js`.
   `matchMedia("(prefers-color-scheme: dark)")`. Sets `data-theme` and `color-scheme`
   on the document element before paint.
 - `theme-toggle.js` wires the button: flips `data-theme`, writes `localStorage` inside
-  `try/catch`, keeps `aria-label` and `aria-pressed` in sync, and follows OS changes
-  live only while no stored preference exists.
+  `try/catch`, keeps `aria-pressed` in sync behind a fixed "Dark theme" label, and
+  follows OS changes live only while no stored preference exists.
 - Without JS no `data-theme` is set, and a `@media (prefers-color-scheme: dark)` block
   re-declares the dark tokens for `html:not([data-theme])`.
 - Storage key `theme`; values `light` and `dark`; system is the absence of both.

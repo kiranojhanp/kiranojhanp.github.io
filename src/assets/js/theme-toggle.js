@@ -1,11 +1,12 @@
-// Theme toggle behaviour. The markup contract is [data-theme-toggle] with aria-pressed.
+// Theme toggle behaviour. The markup contract is [data-theme-toggle] with a stable
+// label and aria-pressed; the icon shows the theme the press will switch to.
 (function () {
   var root = document.documentElement;
   var button = document.querySelector('[data-theme-toggle]');
   if (!button) return;
 
   var system = window.matchMedia('(prefers-color-scheme: dark)');
-  var meta = document.querySelector('meta[name="theme-color"]');
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
   var CHROME = { light: '#fafafa', dark: '#0d0d0c' };
 
   function current() {
@@ -23,8 +24,7 @@
   function apply(theme) {
     root.dataset.theme = theme;
     button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-    button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (meta) meta.setAttribute('content', CHROME[theme]);
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', CHROME[theme]);
   }
 
   button.addEventListener('click', function () {
