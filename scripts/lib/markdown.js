@@ -1,25 +1,46 @@
 import MarkdownIt from 'markdown-it';
+import anchor from 'markdown-it-anchor';
+import footnote from 'markdown-it-footnote';
+import taskLists from 'markdown-it-task-lists';
 import { createHighlighter } from 'shiki';
 
 const THEMES = { light: 'github-light', dark: 'github-dark' };
 
 const LANGS = [
   'bash',
+  'c',
+  'cpp',
+  'csharp',
   'css',
   'diff',
+  'dockerfile',
+  'go',
+  'graphql',
   'html',
+  'java',
   'javascript',
   'json',
+  'jsx',
+  'kotlin',
   'markdown',
+  'php',
+  'python',
+  'ruby',
+  'rust',
+  'sql',
+  'svelte',
+  'swift',
+  'toml',
+  'tsx',
   'typescript',
+  'vue',
+  'xml',
   'yaml',
 ];
 
 const ALIASES = {
   js: 'javascript',
-  jsx: 'javascript',
   ts: 'typescript',
-  tsx: 'typescript',
   md: 'markdown',
   sh: 'bash',
   shell: 'bash',
@@ -52,7 +73,30 @@ export async function createMarkdown() {
         return null;
       }
     },
+  })
+    .use(taskLists, { enabled: false, label: false })
+    .use(footnote);
+
+  // The post page supplies the h1, so a body-level h1 is demoted rather than
+  // giving the page two of them. Registered before the anchor plugin so the
+  // demoted heading still gets an id.
+  md.core.ruler.push('demote-heading-one', (state) => {
+    for (const token of state.tokens) {
+      if (token.tag === 'h1' && token.type.startsWith('heading_')) token.tag = 'h2';
+    }
   });
+
+  md.use(anchor, {
+    level: [2, 3],
+    permalink: false,
+    tabIndex: false,
+  });
+
+  // Tables scroll on their own instead of widening the page, which needs a wrapper
+  // element that markdown-it does not emit.
+  const token = (tokens, index, options, _env, self) => self.renderToken(tokens, index, options);
+  md.renderer.rules.table_open = (...args) => `<div class="table-scroll">\n${token(...args)}`;
+  md.renderer.rules.table_close = (...args) => `${token(...args)}\n</div>`;
 
   return (markdown) => md.render(markdown);
 }

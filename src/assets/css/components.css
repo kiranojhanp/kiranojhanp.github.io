@@ -238,6 +238,15 @@ main {
   line-height: 1.4;
 }
 
+.prose h4,
+.prose h5,
+.prose h6 {
+  margin-top: 1.6em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 .prose h2 + *,
 .prose h3 + * {
   margin-top: 0.6em;
@@ -282,7 +291,83 @@ main {
 }
 
 .prose img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
   border-radius: 8px;
+}
+
+/* Tables */
+
+.prose .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Task lists */
+
+.prose .contains-task-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .task-list-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.prose .task-list-item-checkbox {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* Footnotes */
+
+.prose .footnotes {
+  margin-top: 2.5em;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.prose .footnotes-sep {
+  margin-bottom: 1.25em;
+}
+
+.prose .footnote-ref a,
+.prose .footnote-backref {
+  text-decoration: none;
 }
 
 /* Code */

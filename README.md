@@ -55,6 +55,26 @@ Body in Markdown.
 
 `title`, `date` and `summary` are required. Set `draft: true` to keep a post out of the build.
 
+### Markdown
+
+CommonMark plus the GFM pieces worth having:
+
+- tables, with alignment and horizontal scrolling on narrow screens
+- strikethrough, bare-URL autolinks, nested lists, raw HTML
+- task lists (`- [ ]` / `- [x]`), rendered as disabled checkboxes
+- footnotes (`[^1]` with the definition below), with back-references
+- fenced code highlighted at build time in 29 languages; anything else falls
+  back to plain escaped text
+- heading ids on every `h2` and `h3`, so headings are linkable
+
+A `#` heading inside the body is demoted to `h2`, because the post title is the page's
+only `h1`. Start at `##` and the output is unchanged.
+
+Not enabled, by choice: `==mark==`, subscript, superscript, definition lists, emoji
+shortcodes and math. Each is a plugin away in `scripts/lib/markdown.js`; they are off
+because they reinterpret ordinary prose characters (`^`, `~`) and math needs a
+stylesheet plus webfonts on an otherwise font-free page.
+
 ## Deploying
 
 Push to `main`. The workflow installs dependencies, runs `./build.sh`, and publishes `_site`.

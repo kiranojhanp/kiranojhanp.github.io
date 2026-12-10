@@ -12,6 +12,9 @@
     "gray-matter": "^4.0.3",
     "handlebars": "^4.7.10",
     "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-task-lists": "^2.1.1",
     "shiki": "^4.6.1"
   }
 }
