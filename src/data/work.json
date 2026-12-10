@@ -4,34 +4,39 @@
     "description": "A small schema language compiler with PostgreSQL and SQLite output",
     "url": "https://github.com/kiranojhanp/yeti",
     "npm": "https://www.npmjs.com/package/@yeti-org/cli",
-    "type": "open source"
+    "type": "open source",
+    "language": "typescript"
   },
   {
     "name": "pgbuddy",
     "description": "A chainable PostgreSQL query builder for TypeScript",
     "url": "https://github.com/kiranojhanp/pgbuddy",
     "npm": "https://www.npmjs.com/package/pgbuddy",
-    "type": "open source"
+    "type": "open source",
+    "language": "typescript"
   },
   {
     "name": "signalry",
     "description": "A lightweight signal reactivity library and store",
     "url": "https://github.com/kiranojhanp/signalry",
     "npm": "https://www.npmjs.com/package/@kiranojhanp/signalry",
-    "type": "open source"
+    "type": "open source",
+    "language": "typescript"
   },
   {
     "name": "prapti",
     "description": "A type-safe HTTP client with runtime schema validation",
     "url": "https://github.com/kiranojhanp/prapti",
     "npm": "https://www.npmjs.com/package/prapti",
-    "type": "open source"
+    "type": "open source",
+    "language": "typescript"
   },
   {
     "name": "neatfolder",
     "description": "A small command-line tool that organizes folders by file type, name, date or size",
     "url": "https://github.com/kiranojhanp/neatfolder",
     "brew": "https://github.com/kiranojhanp/homebrew-tap",
-    "type": "open source"
+    "type": "open source",
+    "language": "go"
   }
 ]

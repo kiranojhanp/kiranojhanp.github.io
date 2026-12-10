@@ -188,6 +188,14 @@ main {
   height: 100%;
 }
 
+.row-badge--static {
+  pointer-events: none;
+}
+
+.row-badge--go {
+  width: 2.125rem;
+}
+
 .row-desc {
   display: block;
   margin-top: 0.15rem;

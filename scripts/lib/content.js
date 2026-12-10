@@ -99,6 +99,7 @@ function loadWork(root) {
       year: optionalString(project, 'year', where),
       npm: optionalString(project, 'npm', where),
       brew: optionalString(project, 'brew', where),
+      language: optionalString(project, 'language', where),
     };
   });
 }
