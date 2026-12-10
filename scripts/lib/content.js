@@ -97,6 +97,8 @@ function loadWork(root) {
       url: requiredString(project, 'url', where),
       type: optionalString(project, 'type', where),
       year: optionalString(project, 'year', where),
+      npm: optionalString(project, 'npm', where),
+      brew: optionalString(project, 'brew', where),
     };
   });
 }
