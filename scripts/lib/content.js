@@ -126,6 +126,28 @@ function literalDate(raw, where) {
   return value;
 }
 
+const WORDS_PER_MINUTE = 220;
+
+// Rough count from the Markdown source: code blocks are dropped, link text is
+// kept, and syntax characters are not counted as words.
+function readingTime(body) {
+  const text = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^>\s?/gm, '')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/^\s*\d+\.\s+/gm, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[*_~]{1,3}/g, ' ')
+    .trim();
+
+  const words = text === '' ? 0 : text.split(/\s+/).length;
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+}
+
 function loadPosts(root) {
   const relative = 'src/posts';
   const directory = path.join(root, relative);
@@ -163,7 +185,7 @@ function loadPosts(root) {
     }
     if (data.draft === true) continue;
 
-    posts.push({ slug, title, summary, date, body: content.trim() });
+    posts.push({ slug, title, summary, date, body: content.trim(), readingTime: readingTime(content) });
   }
 
   posts.sort((a, b) => (a.date === b.date ? a.title.localeCompare(b.title) : b.date.localeCompare(a.date)));

@@ -17,8 +17,14 @@ async function build() {
   const published = posts.map((post) => ({ ...post, html: renderBody(post.body) }));
   const written = [];
 
+  // A section with nothing in it should not appear in the navigation, and its
+  // page should not be written at all.
+  const hasPosts = published.length > 0;
+  const nav = site.nav.filter((link) => link.section !== 'writing' || hasPosts);
+  const siteData = { ...site, nav };
+
   const page = (name, context, meta) =>
-    render(name, { site, themeInit, ...context }, meta);
+    render(name, { site: siteData, themeInit, ...context }, meta);
 
   written.push(
     write(
@@ -32,17 +38,19 @@ async function build() {
     ),
   );
 
-  written.push(
-    write(
-      path.join(output, 'writing/index.html'),
-      page('writing', { posts: published, currentSection: 'writing' }, {
-        title: `Writing | ${site.name}`,
-        description: `Notes on software, tools and craft by ${site.name}.`,
-        canonical: `${site.url}/writing/`,
-        ogType: 'website',
-      }),
-    ),
-  );
+  if (hasPosts) {
+    written.push(
+      write(
+        path.join(output, 'writing/index.html'),
+        page('writing', { posts: published, currentSection: 'writing' }, {
+          title: `Writing | ${site.name}`,
+          description: `Notes on software, tools and craft by ${site.name}.`,
+          canonical: `${site.url}/writing/`,
+          ogType: 'website',
+        }),
+      ),
+    );
+  }
 
   for (const post of published) {
     written.push(

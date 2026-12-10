@@ -1,6 +1,7 @@
 ---
 title: Your Demo Is Not Evidence Anymore
 date: 2026-12-11
+draft: true
 summary: A working demo used to prove a team had built something. Now anyone can make one in a weekend, so the proof has to come from somewhere else.
 ---
 
