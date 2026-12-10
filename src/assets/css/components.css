@@ -47,7 +47,8 @@ main {
 }
 
 .site-nav a:active,
-.more a:active {
+.more a:active,
+.more button:active {
   opacity: 0.55;
 }
 
@@ -222,6 +223,16 @@ main {
 .more a {
   color: var(--muted);
   transition: color 150ms var(--ease-out);
+}
+
+.more button {
+  color: var(--muted);
+  transition: color 150ms var(--ease-out);
+}
+
+/* Selected work starts at three rows; JS adds this class. */
+[data-work-list].is-collapsed > li:nth-child(n + 4) {
+  display: none;
 }
 
 /* Page head */
@@ -478,6 +489,10 @@ html[data-theme="dark"] .shiki span {
   .wordmark:hover,
   .site-nav a:hover,
   .more a:hover {
+    color: var(--fg);
+  }
+
+  .more button:hover {
     color: var(--fg);
   }
 

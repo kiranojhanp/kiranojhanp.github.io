@@ -9,11 +9,12 @@
 {{#if work.length}}
 <section class="block" aria-labelledby="work-heading">
   <h2 class="label" id="work-heading">Selected work</h2>
-  <ul class="rows">
+  <ul class="rows" id="work-list" data-work-list>
     {{#each work}}
     {{> work-item}}
     {{/each}}
   </ul>
+  <p class="more"><button type="button" data-work-toggle aria-controls="work-list" aria-expanded="false" hidden>Show more</button></p>
 </section>
 {{/if}}
 
