@@ -24,7 +24,7 @@ async function build() {
     write(
       path.join(output, 'index.html'),
       page('home', { work, latestPosts: published.slice(0, 3), currentSection: 'home' }, {
-        title: `${site.name} — ${site.role}`,
+        title: `${site.name} | AI developer`,
         description: site.description,
         canonical: `${site.url}/`,
         ogType: 'website',
@@ -36,7 +36,7 @@ async function build() {
     write(
       path.join(output, 'writing/index.html'),
       page('writing', { posts: published, currentSection: 'writing' }, {
-        title: `Writing — ${site.name}`,
+        title: `Writing | ${site.name}`,
         description: `Notes on software, tools and craft by ${site.name}.`,
         canonical: `${site.url}/writing/`,
         ogType: 'website',
@@ -49,7 +49,7 @@ async function build() {
       write(
         path.join(output, 'posts', post.slug, 'index.html'),
         page('post', { post, currentSection: 'writing' }, {
-          title: `${post.title} — ${site.name}`,
+          title: `${post.title} | ${site.name}`,
           description: post.summary,
           canonical: `${site.url}/posts/${post.slug}/`,
           ogType: 'article',
