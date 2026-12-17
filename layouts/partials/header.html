@@ -1,0 +1,18 @@
+{{- $site := hugo.Data.site -}}
+{{- $posts := where site.RegularPages "Section" "writing" -}}
+{{- $hasPosts := gt (len $posts) 0 -}}
+{{- $current := cond .IsHome "home" .Section -}}
+<header class="site-header">
+  <a class="wordmark" href="/">{{ $site.name }}</a>
+  <nav class="site-nav" aria-label="Main">
+    {{- range $site.nav }}
+    {{- $link := . }}
+    {{- $section := default "" $link.section }}
+    {{- $icon := default "" $link.icon }}
+    {{- if or (ne $section "writing") $hasPosts }}
+    <a href="{{ $link.href }}"{{ if and $section (eq $section $current) }} aria-current="page"{{ end }}{{ if $icon }} class="nav-icon nav-icon--{{ $icon }}" aria-label="{{ $link.label }}"{{ end }}>{{ if $icon }}{{ partial (printf "icons/%s.html" $icon) $ }}{{ else }}{{ $link.label }}{{ end }}</a>
+    {{- end }}
+    {{- end }}
+    {{ partial "theme-toggle.html" . }}
+  </nav>
+</header>

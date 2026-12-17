@@ -1,0 +1,9 @@
+<li>
+  <a class="row" href="{{ .RelPermalink }}">
+    <span class="row-main">
+      <span class="row-title">{{ .Title }}</span>
+      <span class="row-desc">{{ .RawSummary }}</span>
+    </span>
+    <time class="row-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+  </a>
+</li>

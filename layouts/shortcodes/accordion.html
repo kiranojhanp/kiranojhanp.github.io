@@ -1,0 +1,4 @@
+{{- $exclusive := eq (.Get 0) "exclusive" -}}
+<site-accordion class="accordion"{{ if $exclusive }} exclusive{{ end }}>
+{{ .Inner | strings.TrimSpace | safeHTML }}
+</site-accordion>

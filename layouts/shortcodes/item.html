@@ -1,0 +1,4 @@
+<details class="accordion-item">
+<summary class="accordion-summary">{{ .Page.RenderString (dict "display" "inline") (.Get 0) }}</summary>
+{{ .Page.RenderString (dict "display" "block") .Inner }}
+</details>

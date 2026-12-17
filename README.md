@@ -1,30 +1,45 @@
 # kiranojhanp.github.io
 
-Personal site. Generated with bash and Handlebars, deployed to GitHub Pages on push to `main`.
+Personal site. Built with [Hugo](https://gohugo.io/) and deployed to GitHub Pages on push to `main`.
 
 ## How it is put together
 
 | Concern | Lives in |
 | --- | --- |
-| Content | `src/data/*.json`, `src/posts/*.md` |
-| Templates | `src/layouts`, `src/pages`, `src/partials` |
-| Styles | `src/assets/css` |
-| Behaviour | `src/assets/js` |
-| Build | `build.sh`, `scripts/` |
+| Content | `content/writing/*.md`, `data/*.json` |
+| Templates | `layouts/` |
+| Styles | `assets/css/` |
+| Behaviour | `assets/js/` |
+| Static assets | `static/` |
+| Build | `hugo.yaml` |
 
 ## Local development
 
+Requires Hugo 0.172 or newer.
+
 ```bash
-npm ci
-./build.sh        # writes _site/
-npm run serve     # http://localhost:8000
+hugo server                  # http://localhost:1313/
+hugo server -D               # include drafts
+hugo --cleanDestinationDir   # writes _site/
 ```
 
 `_site/` is generated and ignored. Nothing in it is committed.
 
+## Assets
+
+CSS and JavaScript live in `assets/`. Hugo Pipes bundles `tokens.css`, `base.css` and
+`components.css` into one minified, fingerprinted stylesheet, and minifies and
+fingerprints each script. Page-specific files load only where needed:
+
+- `explainers.css` and `explainers.js`: posts with `explainers: true` in front matter
+- `chroma.css`: pages containing fenced code blocks
+- `accordion.js`: pages using the `accordion` shortcode
+- `work-toggle.js`: the home page
+- `toc.js`: posts
+
 ## Adding a project
 
-Append an object to `src/data/work.json`:
+Append an object to `data/work.json`:
 
 ```json
 {
@@ -36,11 +51,11 @@ Append an object to `src/data/work.json`:
 }
 ```
 
-`name`, `description` and `url` are required. `type` and `year` are optional.
+`name`, `description` and `url` are required. `type`, `year`, `npm`, `brew` and `language` are optional.
 
 ## Writing a post
 
-Create `src/posts/<slug>.md`. The slug is the filename.
+Create `content/writing/<slug>.md`. The slug is the filename and the URL is `/writing/<slug>/`.
 
 ```md
 ---
@@ -53,73 +68,73 @@ draft: false
 Body in Markdown.
 ```
 
-`title`, `date` and `summary` are required. Set `draft: true` to keep a post out of the build.
+`title`, `date` and `summary` are required. Set `draft: true` to keep a post out of the build. Posts are listed on the home page. Like Selected work, the list shows three rows until the more button reveals the rest. The old `/writing/` route redirects to `/#writing` for existing links. Renamed posts keep working via `aliases` in their front matter.
 
-Posts are listed on the home page. Like Selected work, the list shows three rows until the more button reveals the rest. The old `/writing/` route redirects to `/#writing` for existing links.
+## Markdown
 
-### Markdown
+Hugo uses Goldmark (CommonMark plus the GFM pieces worth having):
 
-CommonMark plus the GFM pieces worth having:
-
-- tables, with alignment and horizontal scrolling on narrow screens
+- tables, wrapped in `.table-scroll` for horizontal scrolling, with alignment
 - strikethrough, bare-URL autolinks, nested lists, raw HTML
 - task lists (`- [ ]` / `- [x]`), rendered as disabled checkboxes
 - footnotes (`[^1]` with the definition below), with back-references
-- fenced code highlighted at build time in 30 languages, including a local Yeti
-  grammar; anything else falls back to plain escaped text
-- heading ids on every `h2` and `h3`, so headings are linkable
+- typographer substitutions (curly quotes, dashes, ellipses)
+- fenced code highlighted at build time by Chroma in GitHub light and dark themes
 
+Not enabled, by choice: definition lists, `==mark==`, subscript, superscript and math.
+Goldmark extras are configured in `hugo.yaml`; highlighting styles live in
+`assets/css/chroma.css`. Regenerate that file with:
+
+```bash
+hugo gen chromastyles --style=github --mode=light
+hugo gen chromastyles --style=github --mode=dark --modeSelector
+```
+
+The committed `chroma.css` combines those outputs, scoping the dark rules to the
+site's `html[data-theme="dark"]` attribute with a `prefers-color-scheme` fallback to
+match the rest of the theme CSS.
+
+Heading ids are generated in `layouts/_markup/render-heading.html` with the same
+percent-encoded slugs the old build used, so existing links to headings keep working.
 A `#` heading inside the body is demoted to `h2`, because the post title is the page's
-only `h1`. Start at `##` and the output is unchanged.
-
-Not enabled, by choice: `==mark==`, subscript, superscript, definition lists, emoji
-shortcodes and math. Each is a plugin away in `scripts/lib/markdown.js`; they are off
-because they reinterpret ordinary prose characters (`^`, `~`) and math needs a
-stylesheet plus webfonts on an otherwise font-free page.
+only `h1`. Start at `##` and the output is unchanged. The table of contents collects
+`h2` and `h3` headings.
 
 ### Generated SQL from Yeti
 
-Name a Yeti schema fence and leave an empty SQL fence for the build to fill:
-
-````md
-```yeti blog
-namespace app:
-  ...
-```
-
-```sql yeti:blog:postgres
-```
-````
-
-The build parses the `blog` schema with `@yeti-org/parse`, validates it with
-`@yeti-org/validate`, and fills the block with the chosen generator (`postgres`,
-`mysql`, `sqlite` or `mssql`). Keep the generated SQL block empty in source;
-`scripts/lib/yeti.js` overwrites it on every build and fails if the schema is
-invalid.
+The PostgreSQL block in `stop-letting-your-orm-own-the-schema.md` was generated from
+its `yeti blog` schema with the Yeti packages and is checked in as ordinary SQL. It is
+not regenerated during the Hugo build (Hugo has no JavaScript plugin step). To change
+it, update the schema block and regenerate the SQL with Yeti, then paste the result
+into the `sql` fence. Chroma has no Yeti lexer, so the `yeti` schema fence itself
+renders as plain text.
 
 ### Accordions
 
-For FAQ-style sections, wrap Markdown items in an accordion:
+For FAQ-style sections, use the `accordion` and `item` shortcodes from
+`layouts/shortcodes/`:
 
-````md
-::::accordion exclusive
-:::item Question?
+```md
+{{< accordion "exclusive" >}}
+{{< item "Question?" >}}
 Answer in Markdown.
-:::
-::::
-````
+{{< /item >}}
+{{< /accordion >}}
+```
 
 This renders `<site-accordion>` (the reusable web component in
-`src/assets/js/accordion.js`) around native `<details>` elements. Without
-JavaScript the items still open natively; with it, panels animate, `exclusive`
-keeps one item open at a time, and keyboard behavior stays native. Add
-`accordion.js` and the accordion styles from `components.css` to any other page
-that needs it.
+`assets/js/accordion.js`) around native `<details>` elements. Without
+JavaScript the items still open natively; with it, panels animate, `exclusive` keeps
+one item open at a time, and keyboard behavior stays native. Add `accordion.js` and
+the accordion styles from `components.css` to any other page that needs it.
 
 ## Deploying
 
-Push to `main`. The workflow installs dependencies, runs `./build.sh`, and publishes `_site`.
+Push to `main`. The workflow installs Hugo, runs `hugo --cleanDestinationDir`, and
+publishes `_site` to GitHub Pages.
 
 ## When the build fails
 
-Missing fields, invalid JSON, bad frontmatter, an unparseable date or a duplicate slug exit non-zero with the file and field named, so the Action fails instead of publishing a broken page.
+Invalid YAML or JSON and an unparsable date are reported by Hugo with the file named.
+`layouts/partials/validate-content.html` also fails the build when a required field
+is missing from `data/site.json`, `data/work.json` or a post's front matter.

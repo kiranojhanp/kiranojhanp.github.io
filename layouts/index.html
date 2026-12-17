@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ partial "validate-content.html" . }}
+{{ $site := hugo.Data.site }}
+<h1 class="sr-only">{{ $site.name }} — {{ $site.role }}</h1>
+
+<section class="intro" aria-label="About">
+  {{ range $site.intro }}
+  <p>{{ . }}</p>
+  {{ end }}
+</section>
+
+{{ $work := hugo.Data.work }}
+{{ if gt (len $work) 0 }}
+<section class="block" aria-labelledby="work-heading">
+  <h2 class="label" id="work-heading">Selected work</h2>
+  <ul class="rows" id="work-list" data-work-list>
+    {{ range $work }}
+    {{ partial "work-item.html" . }}
+    {{ end }}
+  </ul>
+  <p class="more"><button type="button" data-work-toggle aria-controls="work-list" aria-expanded="false" hidden>Show more</button></p>
+</section>
+{{ end }}
+
+{{ $posts := sort (where site.RegularPages "Section" "writing") "Date" "desc" }}
+{{ if gt (len $posts) 0 }}
+<section class="block" id="writing" aria-labelledby="writing-heading">
+  <h2 class="label" id="writing-heading">Writing</h2>
+  <ul class="rows" id="writing-list" data-writing-list>
+    {{ range $posts }}
+    {{ partial "post-item.html" . }}
+    {{ end }}
+  </ul>
+  <p class="more"><button type="button" data-writing-toggle aria-controls="writing-list" aria-expanded="false" hidden>Show more</button></p>
+</section>
+{{ end }}
+{{ end }}

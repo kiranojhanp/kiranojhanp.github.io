@@ -1,0 +1,15 @@
+{{- $body := .RawContent -}}
+{{- $text := replaceRE "(?s)```.*?```" " " $body -}}
+{{- $text = replaceRE "`[^`]*`" " " $text -}}
+{{- $text = replaceRE `!\[[^\]]*\]\([^)]*\)` " " $text -}}
+{{- $text = replaceRE `\[([^\]]*)\]\([^)]*\)` "$1" $text -}}
+{{- $text = replaceRE `(?m)^#{1,6}\s+` "" $text -}}
+{{- $text = replaceRE `(?m)^>\s?` "" $text -}}
+{{- $text = replaceRE `(?m)^\s*[-*+]\s+` "" $text -}}
+{{- $text = replaceRE `(?m)^\s*\d+\.\s+` "" $text -}}
+{{- $text = replaceRE `<[^>]+>` " " $text -}}
+{{- $text = replaceRE `[*_~]{1,3}` " " $text -}}
+{{- $text = trim $text " \t\r\n" -}}
+{{- $words := findRE `\S+` $text -}}
+{{- $count := len $words -}}
+{{- if eq $count 0 -}}1{{- else -}}{{ div (add $count 219) 220 }}{{- end -}}
