@@ -37,13 +37,13 @@
   var stars = [];
   var width = 0;
   var height = 0;
+  var frame = 0;
 
   function createStars() {
-    stars = [];
     for (var i = 0; i < COUNT; i += 1) {
       stars.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
+        x: Math.random(),
+        y: Math.random(),
         radius: Math.random() * (MAX_RADIUS - MIN_RADIUS) + MIN_RADIUS,
         opacity: 0.7 * Math.random() + 0.1,
       });
@@ -58,7 +58,7 @@
       var star = stars[i];
       context.globalAlpha = star.opacity;
       context.beginPath();
-      context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      context.arc(star.x * width, star.y * height, star.radius, 0, Math.PI * 2);
       context.fill();
     }
 
@@ -66,17 +66,27 @@
   }
 
   function resize() {
-    var ratio = Math.min(window.devicePixelRatio || 1, 2);
     var rect = canvas.getBoundingClientRect();
+    if (rect.width === width && rect.height === height) return;
+
+    var ratio = Math.min(window.devicePixelRatio || 1, 2);
     width = rect.width;
     height = rect.height;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    createStars();
     draw();
   }
 
+  function onResize() {
+    if (frame) return;
+    frame = window.requestAnimationFrame(function () {
+      frame = 0;
+      resize();
+    });
+  }
+
+  createStars();
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', onResize);
 })();

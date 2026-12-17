@@ -141,6 +141,8 @@ main:focus {
 }
 
 .starfield {
+  bottom: auto;
+  height: 100lvh;
   z-index: 0;
   opacity: var(--stars-opacity);
   transition: opacity 200ms var(--ease-out);
