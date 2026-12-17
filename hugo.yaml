@@ -1,0 +1,28 @@
+baseURL: "https://www.kojha.com.np/"
+locale: "en-AU"
+title: "Kiran Ojha"
+publishDir: "_site"
+disableHugoGeneratorInject: true
+
+disableKinds:
+  - taxonomy
+  - term
+  - RSS
+  - sitemap
+  - robotsTXT
+  - "404"
+
+markup:
+  goldmark:
+    extensions:
+      definitionList: false
+    renderer:
+      unsafe: true
+  highlight:
+    codeFences: true
+    noClasses: false
+    lineNos: false
+    style: github
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3

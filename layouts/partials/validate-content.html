@@ -1,0 +1,29 @@
+{{- $site := hugo.Data.site -}}
+{{- range $field := slice "name" "role" "location" "description" "email" "github" "url" -}}
+  {{- with index $site $field -}}{{ else -}}{{ errorf "data/site.json: %q must be a non-empty string" $field }}{{ end -}}
+{{- end -}}
+
+{{- range $index, $item := hugo.Data.work -}}
+  {{- $where := printf "data/work.json [%d]" $index -}}
+  {{- range $field := slice "name" "description" "url" -}}
+    {{- with index $item $field -}}{{ else -}}{{ errorf "%s: %q must be a non-empty string" $where $field }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range site.RegularPages -}}
+  {{- $where := printf "content/%s" .File.Path -}}
+  {{- if not .Title -}}{{ errorf "%s: \"title\" is required" $where }}{{ end -}}
+  {{- if not .RawSummary -}}{{ errorf "%s: \"summary\" is required" $where }}{{ end -}}
+  {{- $raw := readFile $where -}}
+  {{- $dateLines := findRE `(?m)^date\s*:.*$` $raw 1 -}}
+  {{- if not $dateLines -}}
+    {{- errorf "%s: \"date\" is required" $where -}}
+  {{- else -}}
+    {{- $dateLine := index $dateLines 0 -}}
+    {{- $value := trim (replaceRE `^date\s*:\s*` "" $dateLine) " \t\r\n" -}}
+    {{- $value = trim $value `"'` -}}
+    {{- if not (findRE `^\d{4}-\d{2}-\d{2}$` $value) -}}
+      {{- errorf "%s: \"date\" must be YYYY-MM-DD, got %q" $where $value -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
+  {{ $site := hugo.Data.site }}
+  {{ $title := printf "%s | %s" $site.name $site.role }}
+  {{ $description := $site.description }}
+  {{ $canonical := printf "%s/" $site.url }}
+  {{ $ogType := "website" }}
+  {{ if .IsPage }}
+    {{ $title = printf "%s | %s" .Title $site.name }}
+    {{ $description = .RawSummary }}
+    {{ $canonical = printf "%s%s" $site.url .RelPermalink }}
+    {{ $ogType = "article" }}
+  {{ end }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ $site.name }}">
+  <link rel="canonical" href="{{ $canonical }}">
+  <meta property="og:type" content="{{ $ogType }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ $canonical }}">
+  <meta property="og:locale" content="en_AU">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/explainers.css">
+  <link rel="stylesheet" href="/assets/css/chroma.css">
+  <script>{{ readFile "static/assets/js/theme-init.js" | safeJS }}</script>
+  <noscript><style>.theme-toggle { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas class="starfield" data-starfield aria-hidden="true"></canvas>
+  <div class="grain" data-grain aria-hidden="true"></div>
+  {{ partial "header.html" . }}
+  <main id="main" tabindex="-1">
+{{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  <script src="/assets/js/theme-toggle.js" defer></script>
+  <script src="/assets/js/work-toggle.js" defer></script>
+  <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/starfield.js" defer></script>
+  <script src="/assets/js/accordion.js" defer></script>
+  <script src="/assets/js/explainers.js" type="module"></script>
+</body>
+</html>

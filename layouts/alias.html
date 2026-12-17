@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url={{ .Page.RelPermalink }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <title>Redirecting | {{ hugo.Data.site.name }}</title>
+    <script>location.replace("{{ .Page.RelPermalink }}" + location.hash);</script>
+  </head>
+  <body>
+    <p>This post has moved to <a href="{{ .Page.RelPermalink }}">{{ .Page.RelPermalink }}</a>.</p>
+  </body>
+</html>

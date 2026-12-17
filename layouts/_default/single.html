@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ $headings := .Fragments.Headings }}
+{{ $headingCount := partial "toc-count.html" $headings }}
+<article class="post">
+  <header class="page-head">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time><span aria-hidden="true"> · </span><span>{{ partial "reading-time.html" . }} min read</span></p>
+  </header>
+  {{ if gt $headingCount 0 }}
+  <nav class="toc-inline" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <ol class="toc-inline-list">
+        {{ partial "toc-items.html" (dict "headings" $headings "kind" "inline") }}
+      </ol>
+    </details>
+  </nav>
+  <nav class="toc" aria-label="On this page" data-toc>
+    <button class="toc-trigger" type="button" aria-expanded="false" aria-controls="toc-panel" aria-label="Table of contents" title="Contents" data-toc-trigger>
+      <span class="toc-bars" aria-hidden="true">
+        {{ range seq 1 $headingCount }}
+        <span class="toc-bar" data-toc-bar></span>
+        {{ end }}
+      </span>
+    </button>
+    <div class="toc-panel" id="toc-panel" data-toc-panel>
+      <ol class="toc-list">
+        {{ partial "toc-items.html" (dict "headings" $headings "kind" "floating") }}
+      </ol>
+    </div>
+  </nav>
+  {{ end }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

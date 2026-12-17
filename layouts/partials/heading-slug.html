@@ -1,0 +1,5 @@
+{{- $text := . | plainify | htmlUnescape -}}
+{{- $slug := $text | lower | replaceRE `\s+` "-" -}}
+{{- $slug = replaceRE "'" "’" $slug -}}
+{{- $slug = $slug | urlquery -}}
+{{- return $slug -}}

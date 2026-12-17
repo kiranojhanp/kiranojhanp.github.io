@@ -1,0 +1,36 @@
+{{- $item := . -}}
+<li>
+  <div class="row">
+    <div class="row-main">
+      <span class="row-head">
+        <a class="row-title" href="{{ $item.url }}">{{ $item.name }}</a>
+        {{ with $item.npm }}
+        <a class="row-badge" href="{{ . }}" aria-label="{{ $item.name }} on npm">
+          {{ partial "icons/npm.html" $ }}
+        </a>
+        {{ end }}
+        {{ with $item.brew }}
+        <a class="row-badge" href="{{ . }}" aria-label="{{ $item.name }} on Homebrew">
+          {{ partial "icons/brew.html" $ }}
+        </a>
+        {{ end }}
+        {{ with $item.language }}
+          {{ if eq . "typescript" }}
+          <span class="row-badge row-badge--static" aria-hidden="true">
+            {{ partial "icons/typescript.html" $ }}
+          </span>
+          <span class="sr-only">TypeScript</span>
+          {{ end }}
+          {{ if eq . "go" }}
+          <span class="row-badge row-badge--static row-badge--go" aria-hidden="true">
+            {{ partial "icons/go.html" $ }}
+          </span>
+          <span class="sr-only">Go</span>
+          {{ end }}
+        {{ end }}
+      </span>
+      <span class="row-desc">{{ $item.description }}</span>
+    </div>
+    {{ with $item.year }}<span class="row-meta">{{ . }}</span>{{ end }}
+  </div>
+</li>
