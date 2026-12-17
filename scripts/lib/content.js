@@ -77,7 +77,11 @@ function loadSite(root) {
     if (section !== null && typeof section !== 'string') {
       fail(where, '"section" must be a string when present');
     }
-    return { label: link.label, href: link.href, section };
+    const icon = optionalString(link, 'icon', where);
+    if (icon !== null && !['github', 'email'].includes(icon)) {
+      fail(where, `"icon" must be "github" or "email", got "${icon}"`);
+    }
+    return { label: link.label, href: link.href, section, icon };
   });
 
   return loaded;

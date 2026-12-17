@@ -13,7 +13,7 @@
   ],
   "nav": [
     { "label": "Writing", "href": "/#writing", "section": "writing" },
-    { "label": "GitHub", "href": "https://github.com/kiranojhanp" },
-    { "label": "Email", "href": "mailto:kiranojha1226@gmail.com?subject=Engineering%20consulting" }
+    { "label": "GitHub", "href": "https://github.com/kiranojhanp", "icon": "github" },
+    { "label": "Email", "href": "mailto:kiranojha1226@gmail.com?subject=Engineering%20consulting", "icon": "email" }
   ]
 }
