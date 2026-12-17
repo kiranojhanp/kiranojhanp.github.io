@@ -26,6 +26,8 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas class="starfield" data-starfield aria-hidden="true"></canvas>
+  <div class="grain" data-grain aria-hidden="true"></div>
   {{> header}}
   <main id="main" tabindex="-1">
 {{{body}}}
@@ -33,6 +35,7 @@
   {{> footer}}
   <script src="{{asset "js/theme-toggle.js"}}" defer></script>
   <script src="{{asset "js/work-toggle.js"}}" defer></script>
+  <script src="{{asset "js/starfield.js"}}" defer></script>
   <script src="{{asset "js/explainers.js"}}" type="module"></script>
 </body>
 </html>

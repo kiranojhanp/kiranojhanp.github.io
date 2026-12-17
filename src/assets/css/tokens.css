@@ -21,6 +21,10 @@
   --moon-opacity: 1;
   --moon-rotate: 0deg;
 
+  --stars-opacity: 0;
+  --grain-opacity: 0.04;
+  --grain-blend: multiply;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -39,6 +43,10 @@ html[data-theme="dark"] {
   --sun-rotate: 0deg;
   --moon-opacity: 0;
   --moon-rotate: 90deg;
+
+  --stars-opacity: 1;
+  --grain-opacity: 0.08;
+  --grain-blend: normal;
 }
 
 /* Without JavaScript no data-theme is set, so follow the OS here instead. */
@@ -58,5 +66,9 @@ html[data-theme="dark"] {
     --sun-rotate: 0deg;
     --moon-opacity: 0;
     --moon-rotate: 90deg;
+
+    --stars-opacity: 1;
+    --grain-opacity: 0.08;
+    --grain-blend: normal;
   }
 }

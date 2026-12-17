@@ -121,6 +121,30 @@ main:focus {
   outline: none;
 }
 
+.starfield,
+.grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.starfield {
+  z-index: 0;
+  opacity: var(--stars-opacity);
+  transition: opacity 200ms var(--ease-out);
+}
+
+.grain {
+  z-index: 1;
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  transition: opacity 200ms var(--ease-out);
+}
+
 /* Enabled after first paint so the initial render never animates. */
 html.theme-ready body {
   transition:
@@ -129,7 +153,9 @@ html.theme-ready body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.theme-ready body {
+  html.theme-ready body,
+  .starfield,
+  .grain {
     transition: none;
   }
 }
