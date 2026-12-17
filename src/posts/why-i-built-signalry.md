@@ -2,7 +2,7 @@
 title: "Why I built Signalry"
 date: 2026-03-12
 draft: false
-summary: "React Compiler made React's re-renders cheaper. Signals change what gets tracked in the first place. I built Signalry to get that model without leaving React. Here is how both work, how Signalry compares with Preact Signals and Zustand, and when to choose something else."
+summary: "React Compiler made React's re-renders cheaper, but it didn't make subscriptions narrower. I built Signalry to bring signals, a store, and React hooks onto one runtime with no build step. Here is how it works, how it compares, and when not to use it."
 ---
 
 By the early 2010s, web interfaces had outgrown the way most teams built them. State lived in JavaScript variables, the DOM held its own copy, and every event handler had to update both. jQuery made DOM changes easy. Keeping a growing app consistent was still hard: one missed update left the screen showing something that was no longer true, and finding the handler that forgot to update an element took time.
