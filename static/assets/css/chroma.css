@@ -245,3 +245,18 @@
   /* GenericUnderline */ html:not([data-theme]) .chroma .gl { text-decoration:underline }
   /* TextWhitespace */ html:not([data-theme]) .chroma .w { color:#6e7681 }
 }
+
+/* Chroma's GitHub dark style omits a few tokens that fall back to the base
+   foreground; scope them explicitly so the light token colours above do not
+   leak into dark mode. NameAttribute keeps GitHub dark's orange. */
+html[data-theme="dark"] .chroma .na { color:#f0883e }
+html[data-theme="dark"] .chroma .nb,
+html[data-theme="dark"] .chroma .bp,
+html[data-theme="dark"] .chroma .p { color:#e6edf3 }
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .chroma .na { color:#f0883e }
+  html:not([data-theme]) .chroma .nb,
+  html:not([data-theme]) .chroma .bp,
+  html:not([data-theme]) .chroma .p { color:#e6edf3 }
+}
