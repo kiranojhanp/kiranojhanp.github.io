@@ -24,6 +24,7 @@ main {
 }
 
 .wordmark {
+  position: relative;
   color: var(--accent);
   font-family: var(--mono);
   font-size: 0.9375rem;
@@ -36,17 +37,31 @@ main {
   display: flex;
   align-items: center;
   gap: 1.125rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1;
   color: var(--muted);
 }
 
 .site-nav a {
+  position: relative;
   transition: color 150ms var(--ease-out);
+}
+
+/* Invisible hit areas keep the small header controls easy to press. */
+.wordmark::after,
+.site-nav a::after,
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -0.9375rem -0.5rem;
 }
 
 .site-nav a[aria-current="page"] {
   color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .site-nav a.nav-icon {
@@ -136,7 +151,7 @@ main {
   margin-bottom: 0.55rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -181,6 +196,7 @@ main {
 
 .row-title {
   display: block;
+  font-weight: 600;
   line-height: 1.4;
   overflow-wrap: anywhere;
   transition: color 150ms var(--ease-out);
@@ -222,7 +238,7 @@ main {
   display: block;
   margin-top: 0.15rem;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
   text-wrap: pretty;
@@ -297,7 +313,7 @@ main {
   min-height: 2rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   line-height: 1;
   text-transform: uppercase;
@@ -350,10 +366,12 @@ main {
 
 .toc {
   position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
+  top: 50%;
+  right: max(1.25rem, calc(env(safe-area-inset-right, 0px) + 0.75rem));
   z-index: 20;
   display: none;
+  padding-left: 0.5rem;
+  translate: 0 -50%;
 }
 
 .toc-trigger {
@@ -363,6 +381,11 @@ main {
   min-width: 1.75rem;
   padding: 0.5rem 0.45rem;
   border-radius: 4px;
+  transition: transform 140ms var(--ease-out);
+}
+
+.toc-trigger:active {
+  transform: scale(0.94);
 }
 
 .toc-bars {
@@ -374,29 +397,31 @@ main {
 
 .toc-bar {
   display: block;
-  width: 0.625rem;
+  width: 1rem;
   height: 2px;
   border-radius: 2px;
   background: var(--muted);
   opacity: 0.4;
+  transform: scaleX(0.625);
+  transform-origin: right center;
   transition:
-    width 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
     opacity 180ms var(--ease-out),
     background-color 180ms var(--ease-out);
 }
 
 .toc-bar.is-active {
-  width: 1rem;
+  transform: scaleX(1);
   background: var(--fg);
   opacity: 1;
 }
 
 .toc-panel {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 15.5rem;
-  max-height: min(32rem, calc(100vh - 3rem));
+  top: 50%;
+  right: 100%;
+  width: 16rem;
+  max-height: min(34rem, calc(100vh - 3rem));
   overflow-y: auto;
   padding: 0.5rem;
   border: 1px solid var(--rule);
@@ -405,15 +430,16 @@ main {
   box-shadow:
     0 12px 28px -16px rgb(0 0 0 / 0.3),
     0 2px 6px rgb(0 0 0 / 0.05);
+  translate: 0 -50%;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-4px) scale(0.98);
-  transform-origin: top right;
+  transform: translateX(6px) scale(0.96);
+  transform-origin: right center;
   transition:
-    opacity 160ms var(--ease-out),
-    transform 160ms var(--ease-out),
-    visibility 0s linear 160ms;
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    visibility 0s linear 140ms;
 }
 
 .toc.is-open .toc-panel {
@@ -422,8 +448,8 @@ main {
   pointer-events: auto;
   transform: none;
   transition:
-    opacity 160ms var(--ease-out),
-    transform 160ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
     visibility 0s;
 }
 
@@ -443,7 +469,7 @@ main {
   padding: 0.35rem 0.5rem;
   border-radius: 4px;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -478,7 +504,7 @@ main {
   color: var(--accent);
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 75rem) {
   .toc {
     display: block;
   }
@@ -495,32 +521,54 @@ main {
     pointer-events: auto;
     transform: none;
     transition:
-      opacity 160ms var(--ease-out),
-      transform 160ms var(--ease-out),
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out),
       visibility 0s;
   }
 
   .toc-inline summary:hover,
-  .toc-inline a:hover,
+  .toc-inline a:hover {
+    color: var(--fg);
+  }
+
   .toc-link:hover {
+    background: var(--code-bg);
     color: var(--fg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .toc-panel,
-  .toc-bar,
-  .toc-link,
-  .toc-inline a,
-  .toc-inline summary,
-  .toc-inline summary::after,
-  .prose h2,
-  .prose h3 {
+  .toc-trigger {
+    transition: none;
+  }
+
+  .toc-trigger:active {
+    transform: none;
+  }
+
+  .toc-bar {
+    transition:
+      opacity 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .toc-inline summary::after {
     transition: none;
   }
 
   .toc-panel {
     transform: none;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 150ms;
+  }
+
+  .toc.is-open .toc-panel,
+  .toc:hover .toc-panel {
+    transform: none;
+    transition:
+      opacity 150ms ease,
+      visibility 0s;
   }
 }
 
@@ -563,6 +611,7 @@ main {
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
+  text-wrap: balance;
 }
 
 .prose h3 {
@@ -570,6 +619,7 @@ main {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
+  text-wrap: balance;
 }
 
 .prose h4,
@@ -718,7 +768,7 @@ main {
   padding: 0.9rem 1rem;
   border-radius: 8px;
   background: var(--code-bg);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -795,9 +845,7 @@ html[data-theme="dark"] .shiki span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .row,
-  .theme-toggle,
-  .theme-toggle .icon {
+  .row {
     transition: none;
   }
 
@@ -806,31 +854,34 @@ html[data-theme="dark"] .shiki span {
   .theme-toggle:active {
     transform: none;
   }
+
+  .theme-toggle {
+    transition: color 150ms ease;
+  }
+
+  .theme-toggle .icon {
+    transition: opacity 150ms ease;
+  }
 }
 
 /* Touch screens get a 44px target without growing the visual layout. */
 @media (pointer: coarse) {
-  .site-nav a {
+  .more button {
     position: relative;
   }
 
-  .site-nav a::after,
-  .theme-toggle::after,
-  .row-badge::after {
+  .row-badge::after,
+  .more button::after {
     content: "";
     position: absolute;
   }
 
-  .site-nav a::after {
-    inset: -0.7rem -0.35rem;
-  }
-
-  .theme-toggle::after {
-    inset: -0.5rem;
-  }
-
   .row-badge::after {
     inset: -0.65rem;
+  }
+
+  .more button::after {
+    inset: -0.65rem -0.35rem;
   }
 }
 
@@ -847,6 +898,13 @@ html[data-theme="dark"] .shiki span {
     font-size: 0.75rem;
   }
 
+  /* Keep hit areas from overlapping when the nav gap narrows. */
+  .site-nav a::after,
+  .theme-toggle::after {
+    left: -0.375rem;
+    right: -0.375rem;
+  }
+
   .block {
     margin-top: 2.75rem;
   }
@@ -856,7 +914,7 @@ html[data-theme="dark"] .shiki span {
   }
 
   .row-meta {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
   }
 
   .site-footer {
