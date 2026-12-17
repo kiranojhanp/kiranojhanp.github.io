@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
 import footnote from 'markdown-it-footnote';
@@ -48,6 +49,11 @@ const ALIASES = {
   yml: 'yaml',
 };
 
+// Shiki does not ship a Yeti grammar, so schema blocks use this small local one.
+const YETI_GRAMMAR = JSON.parse(
+  fs.readFileSync(new URL('./yeti.tmLanguage.json', import.meta.url), 'utf8'),
+);
+
 function resolveLang(highlighter, lang) {
   if (!lang) return null;
   const name = ALIASES[lang] || lang;
@@ -66,7 +72,7 @@ function inlineText(token) {
 export async function createMarkdown() {
   const highlighter = await createHighlighter({
     themes: Object.values(THEMES),
-    langs: LANGS,
+    langs: [...LANGS, YETI_GRAMMAR],
   });
 
   const md = new MarkdownIt({

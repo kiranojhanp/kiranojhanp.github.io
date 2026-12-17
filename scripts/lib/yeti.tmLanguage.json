@@ -1,0 +1,123 @@
+{
+  "name": "yeti",
+  "displayName": "Yeti",
+  "scopeName": "source.yeti",
+  "fileTypes": ["yeti"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#declarations" },
+    { "include": "#members" },
+    { "include": "#attributes" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.yeti",
+          "match": "///.*$"
+        },
+        {
+          "name": "comment.line.number-sign.yeti",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.multi.yeti",
+          "begin": "'''",
+          "end": "'''"
+        },
+        {
+          "name": "string.quoted.single.yeti",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.yeti",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(namespace)\\s+([A-Za-z_][A-Za-z0-9_]*|\"[^\"]+\")",
+          "captures": {
+            "1": { "name": "keyword.control.yeti" },
+            "2": { "name": "entity.name.namespace.yeti" }
+          }
+        },
+        {
+          "match": "\\b(entity|enum|partial|view|type)\\s+([A-Za-z_][A-Za-z0-9_]*|\"[^\"]+\")",
+          "captures": {
+            "1": { "name": "keyword.control.yeti" },
+            "2": { "name": "entity.name.type.yeti" }
+          }
+        },
+        {
+          "name": "keyword.control.yeti",
+          "match": "\\b(refs?|use|import|from)\\b"
+        }
+      ]
+    },
+    "members": {
+      "patterns": [
+        {
+          "match": "^(\\s*)([A-Za-z_][A-Za-z0-9_]*|\"[^\"]+\")\\s*(?=:)",
+          "captures": {
+            "2": { "name": "variable.other.member.yeti" }
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.yeti",
+          "match": "@[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.yeti",
+          "match": "\\b(serial|bigserial|smallserial|integer|int|bigint|smallint|int2|int4|int8|varchar|string|text|char|bpchar|uuid|timestamp|timestamptz|datetime|date|time|interval|boolean|bool|numeric|decimal|money|float|float4|float8|real|double|json|jsonb|bytea|blob)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.yeti",
+          "match": "\\b(true|false|null)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.yeti",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.yeti",
+          "match": "<>|~[><-]|[><~!]"
+        }
+      ]
+    }
+  }
+}
