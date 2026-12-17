@@ -1,243 +1,737 @@
-// Explainers v3.1 — fair comparison with React Compiler (2026)
+// Explainers: simple, familiar examples shown as vertical org charts.
+
+const renderLabel = (n) => `${n} render${n === 1 ? '' : 's'}`;
+const runLabel = (n) => `ran ${n} time${n === 1 ? '' : 's'}`;
+
+const setText = (el, text) => {
+  if (el && el.textContent !== text) el.textContent = text;
+};
+
+const setNote = (el, html) => {
+  if (el && el.innerHTML !== html) el.innerHTML = html;
+};
+
+const setActive = (el, active, muted = false) => {
+  if (!el) return;
+  el.classList.toggle('is-active', active);
+  el.classList.toggle('is-muted', muted);
+  if (!active) el.classList.remove('is-rendering');
+};
+
+const restartFlash = (el) => {
+  el.classList.remove('is-rendering');
+  void el.offsetWidth;
+  el.classList.add('is-rendering');
+  clearTimeout(el._renderTimer);
+  el._renderTimer = setTimeout(() => el.classList.remove('is-rendering'), 600);
+};
+
+const flashActive = (root) => {
+  root.querySelectorAll('.org-node.is-active').forEach(restartFlash);
+};
+
+class SignalGraphDemo extends HTMLElement {
+  constructor() {
+    super();
+    this.count = 0;
+    this.firstName = 'Ada';
+    this.lastName = 'Lovelace';
+    this.effectRuns = 1;
+    this.last = null;
+  }
+
+  connectedCallback() {
+    this.render();
+    this.update();
+  }
+
+  render() {
+    this.innerHTML = `
+      <div class="explainer">
+        <div class="explainer-header">
+          <span class="explainer-label">Signal graph</span>
+        </div>
+        <div class="explainer-body">
+          <div class="demo-split">
+            <div class="demo-panel">
+              <h3 class="demo-panel-title">Count</h3>
+              <div class="org">
+                <div class="org-node" data-graph="count">
+                  <span class="org-node-label">
+                    <span class="org-node-name">count</span>
+                    <span class="org-node-detail">= <span data-val="count">0</span></span>
+                  </span>
+                  <span class="org-node-meta">signal</span>
+                </div>
+                <div class="org-children" style="--n:1">
+                  <div class="org-branch">
+                    <div class="org-node" data-graph="doubled">
+                      <span class="org-node-label">
+                        <span class="org-node-name">doubled</span>
+                        <span class="org-node-detail">= <span data-val="doubled">0</span></span>
+                      </span>
+                      <span class="org-node-meta">computed</span>
+                    </div>
+                    <div class="org-children" style="--n:1">
+                      <div class="org-branch">
+                        <div class="org-node" data-graph="effect">
+                          <span class="org-node-label">
+                            <span class="org-node-name">log</span>
+                            <span class="org-node-detail" data-val="effect-runs">${runLabel(this.effectRuns)}</span>
+                          </span>
+                          <span class="org-node-meta">effect</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-panel">
+              <h3 class="demo-panel-title">Name</h3>
+              <div class="org-merge">
+                <div class="org-merge-top">
+                  <div class="org-merge-branch">
+                    <div class="org-node" data-graph="firstName">
+                      <span class="org-node-label">
+                        <span class="org-node-name">firstName</span>
+                        <span class="org-node-detail">= <span data-val="firstName">${this.firstName}</span></span>
+                      </span>
+                      <span class="org-node-meta">signal</span>
+                    </div>
+                  </div>
+                  <div class="org-merge-branch">
+                    <div class="org-node" data-graph="lastName">
+                      <span class="org-node-label">
+                        <span class="org-node-name">lastName</span>
+                        <span class="org-node-detail">= <span data-val="lastName">${this.lastName}</span></span>
+                      </span>
+                      <span class="org-node-meta">signal</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="org-node" data-graph="fullName">
+                  <span class="org-node-label">
+                    <span class="org-node-name">fullName</span>
+                    <span class="org-node-detail">= <span data-val="fullName">${this.firstName} ${this.lastName}</span></span>
+                  </span>
+                  <span class="org-node-meta">computed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" data-action="count" data-variant="primary">Change count</button>
+          <button type="button" data-action="name" data-variant="tertiary">Change first name</button>
+        </div>
+        <p class="demo-note" role="status" data-note></p>
+      </div>
+    `;
+
+    this.querySelector('[data-action="count"]').addEventListener('click', () => {
+      this.count += 1;
+      this.effectRuns += 1;
+      this.last = 'count';
+      this.update(true);
+    });
+
+    this.querySelector('[data-action="name"]').addEventListener('click', () => {
+      this.firstName = this.firstName === 'Ada' ? 'Grace' : 'Ada';
+      this.last = 'name';
+      this.update(true);
+    });
+  }
+
+  update(flash = false) {
+    const fullName = `${this.firstName} ${this.lastName}`;
+    setText(this.querySelector('[data-val="count"]'), String(this.count));
+    setText(this.querySelector('[data-val="doubled"]'), String(this.count * 2));
+    setText(this.querySelector('[data-val="effect-runs"]'), runLabel(this.effectRuns));
+    setText(this.querySelector('[data-val="firstName"]'), this.firstName);
+    setText(this.querySelector('[data-val="lastName"]'), this.lastName);
+    setText(this.querySelector('[data-val="fullName"]'), fullName);
+
+    const nodes = {
+      count: this.querySelector('[data-graph="count"]'),
+      doubled: this.querySelector('[data-graph="doubled"]'),
+      effect: this.querySelector('[data-graph="effect"]'),
+      firstName: this.querySelector('[data-graph="firstName"]'),
+      lastName: this.querySelector('[data-graph="lastName"]'),
+      fullName: this.querySelector('[data-graph="fullName"]'),
+    };
+
+    for (const node of Object.values(nodes)) setActive(node, false);
+
+    if (this.last === 'count') {
+      for (const key of ['count', 'doubled', 'effect']) setActive(nodes[key], true);
+      for (const key of ['firstName', 'lastName', 'fullName']) setActive(nodes[key], false, true);
+    } else if (this.last === 'name') {
+      for (const key of ['count', 'doubled', 'effect']) setActive(nodes[key], false, true);
+      setActive(nodes.firstName, true);
+      setActive(nodes.fullName, true);
+    }
+
+    const note = this.querySelector('[data-note]');
+    if (this.last === 'count') {
+      setNote(note, `<code>count</code> is now ${this.count}, so <code>doubled</code> is ${this.count * 2} and <code>log</code> ran ${this.effectRuns} times. <code>fullName</code> was not recomputed.`);
+    } else if (this.last === 'name') {
+      setNote(note, `<code>firstName</code> changed to ${this.firstName}, so <code>fullName</code> is ${fullName}. The count path stayed quiet.`);
+    } else {
+      setNote(note, 'Change <code>count</code> or <code>firstName</code> to see which path updates.');
+    }
+
+    if (flash) flashActive(this);
+  }
+}
 
 class ReactCascadeDemo extends HTMLElement {
   constructor() {
     super();
     this.count = 0;
-    this.renders = { app: 1, counter: 1, big: 1, decoration: 1 };
-    this.memoDecoration = false;
-    this.compilerOn = true; // default ON in 2026 — fair comparison
+    this.renders = { counter: 1, display: 1, note: 1 };
+    this.compilerOn = true;
+    this.last = 'initial';
   }
 
-  connectedCallback() { this.render(); }
-
-  flash(id) {
-    const el = this.querySelector(`[data-node="${id}"]`);
-    if (!el) return;
-    el.classList.remove('is-flashing');
-    void el.offsetWidth;
-    el.classList.add('is-flashing');
-    setTimeout(() => el.classList.remove('is-flashing'), 800);
-  }
-
-  increment() {
-    this.count += 1;
-    this.renders.counter += 1;
-    this.renders.big += 1;
-
-    const shouldSkipDecoration = this.compilerOn || this.memoDecoration;
-    if (!shouldSkipDecoration) this.renders.decoration += 1;
-
-    this.querySelector('[data-count-display]').textContent = String(this.count);
-    this.querySelector('[data-big-count]').textContent = String(this.count);
-    this.querySelector('[data-renders="counter"]').textContent = `${this.renders.counter} renders`;
-    this.querySelector('[data-renders="big"]').textContent = `${this.renders.big} renders`;
-    this.querySelector('[data-renders="decoration"]').textContent = `${this.renders.decoration} renders`;
-
-    this.flash('counter');
-    this.flash('big');
-    if (!shouldSkipDecoration) this.flash('decoration');
-    else {
-      const dec = this.querySelector('[data-node="decoration"]');
-      dec?.classList.add('is-skipped');
-      setTimeout(() => dec?.classList.remove('is-skipped'), 500);
-    }
-  }
-
-  toggleMemo(e) {
-    this.memoDecoration = e.target.checked;
-    this.querySelector('[data-memo-badge]').textContent = this.memoDecoration ? 'memo' : 'no memo';
-  }
-
-  toggleCompiler(e) {
-    this.compilerOn = e.target.checked;
-    const badge = this.querySelector('[data-compiler-badge]');
-    const decNode = this.querySelector('[data-node="decoration"]');
-    if (this.compilerOn) {
-      badge.textContent = 'Compiler ON — auto memo';
-      decNode?.classList.add('is-compiler');
-    } else {
-      badge.textContent = 'Compiler OFF — raw React';
-      decNode?.classList.remove('is-compiler');
-    }
+  connectedCallback() {
+    this.render();
+    this.update();
   }
 
   render() {
     this.innerHTML = `
       <div class="explainer">
         <div class="explainer-header">
-          <span class="explainer-title">React — who re-renders in 2026?</span>
-          <div style="display:flex;gap:0.75rem;align-items:center">
-            <label class="explainer-toggle">
-              <input type="checkbox" data-action="compiler-toggle" ${this.compilerOn ? 'checked' : ''}> React Compiler
-            </label>
-            <label class="explainer-toggle">
-              <input type="checkbox" data-action="memo-toggle"> memo(Decoration)
-            </label>
-          </div>
+          <span class="explainer-label">React cascade</span>
+          <label class="explainer-toggle">
+            <input type="checkbox" data-action="compiler"${this.compilerOn ? ' checked' : ''}>
+            React Compiler
+          </label>
         </div>
         <div class="explainer-body">
-          <div class="tree">
-            <div class="node" data-node="app">
-              <span class="node-label">App</span>
-              <span class="node-meta">1 render — state never flows up</span>
+          <div class="org">
+            <div class="org-node" data-node="counter">
+              <span class="org-node-label">
+                <span class="org-node-name">Counter</span>
+                <span class="org-node-detail">count = <span data-val="count">${this.count}</span></span>
+              </span>
+              <span class="org-node-meta" data-renders="counter">${renderLabel(this.renders.counter)}</span>
             </div>
-            <div class="tree-children">
-              <div class="node" data-node="counter">
-                <span class="node-label">Counter</span>
-                <span class="node-value">count = <span data-count-display>${this.count}</span></span>
-                <span class="node-meta" data-renders="counter">${this.renders.counter} renders</span>
-                <button data-action="increment" data-variant="primary" type="button">Increment</button>
-              </div>
-              <div class="tree-children">
-                <div class="node" data-node="big">
-                  <span class="node-label">BigCountNumber</span>
-                  <span class="node-value">{ count: <span data-big-count>${this.count}</span> }</span>
-                  <span class="node-meta" data-renders="big">${this.renders.big} renders</span>
+            <div class="org-children" style="--n:2">
+              <div class="org-branch">
+                <div class="org-node" data-node="display">
+                  <span class="org-node-label">
+                    <span class="org-node-name">CountDisplay</span>
+                    <span class="org-node-detail">count = <span data-val="display-count">${this.count}</span></span>
+                  </span>
+                  <span class="org-node-meta" data-renders="display">${renderLabel(this.renders.display)}</span>
                 </div>
-                <div class="node" data-node="decoration">
-                  <span class="node-label">Decoration</span>
-                  <span class="node-value">⛵️ no props</span>
-                  <span class="node-meta" data-renders="decoration">${this.renders.decoration} renders</span>
-                  <span class="node-meta" data-memo-badge>no memo</span>
-                  <span class="node-meta" data-compiler-badge>${this.compilerOn ? 'Compiler ON — auto memo' : 'Compiler OFF — raw React'}</span>
+              </div>
+              <div class="org-branch">
+                <div class="org-node" data-node="note">
+                  <span class="org-node-label">
+                    <span class="org-node-name">StaticNote</span>
+                    <span class="org-node-detail">no props</span>
+                  </span>
+                  <span class="org-node-meta" data-renders="note">${renderLabel(this.renders.note)}</span>
                 </div>
               </div>
             </div>
           </div>
-          <p class="explainer-caption">With Compiler ON (2026 default), Decoration is skipped automatically — no manual memo needed. Counter and BigCountNumber still re-render because count changed. Raw React without Compiler re-renders Decoration too. That's the gap Compiler closes.</p>
         </div>
+        <div class="controls">
+          <button type="button" data-action="increment" data-variant="primary">Increment count</button>
+        </div>
+        <p class="demo-note" role="status" data-note></p>
       </div>
     `;
-    this.querySelector('[data-action="increment"]')?.addEventListener('click', () => this.increment());
-    this.querySelector('[data-action="memo-toggle"]')?.addEventListener('change', (e) => this.toggleMemo(e));
-    this.querySelector('[data-action="compiler-toggle"]')?.addEventListener('change', (e) => this.toggleCompiler(e));
+
+    this.querySelector('[data-action="increment"]').addEventListener('click', () => {
+      this.count += 1;
+      this.renders.counter += 1;
+      this.renders.display += 1;
+      if (!this.compilerOn) this.renders.note += 1;
+      this.last = 'increment';
+      this.update(true);
+    });
+
+    this.querySelector('[data-action="compiler"]').addEventListener('change', (event) => {
+      this.compilerOn = event.currentTarget.checked;
+      this.last = 'toggle';
+      this.update(true);
+    });
+  }
+
+  update(flash = false) {
+    this.querySelector('[data-action="compiler"]').checked = this.compilerOn;
+    setText(this.querySelector('[data-val="count"]'), String(this.count));
+    setText(this.querySelector('[data-val="display-count"]'), String(this.count));
+    setText(this.querySelector('[data-renders="counter"]'), renderLabel(this.renders.counter));
+    setText(this.querySelector('[data-renders="display"]'), renderLabel(this.renders.display));
+    setText(this.querySelector('[data-renders="note"]'), renderLabel(this.renders.note));
+
+    const nodes = {
+      counter: this.querySelector('[data-node="counter"]'),
+      display: this.querySelector('[data-node="display"]'),
+      note: this.querySelector('[data-node="note"]'),
+    };
+    for (const node of Object.values(nodes)) setActive(node, false);
+
+    if (this.last === 'increment') {
+      setActive(nodes.counter, true);
+      setActive(nodes.display, true);
+      if (this.compilerOn) setActive(nodes.note, false, true);
+      else setActive(nodes.note, true);
+    }
+
+    const note = this.querySelector('[data-note]');
+    if (this.last === 'increment') {
+      setNote(note, this.compilerOn
+        ? 'React Compiler is on: <code>Counter</code> and <code>CountDisplay</code> rendered; <code>StaticNote</code> was skipped.'
+        : 'React Compiler is off: <code>Counter</code>, <code>CountDisplay</code>, and <code>StaticNote</code> all rendered.');
+    } else if (this.last === 'toggle') {
+      setNote(note, this.compilerOn
+        ? 'React Compiler is on. Increment the count: StaticNote will be skipped.'
+        : 'React Compiler is off. Increment the count: StaticNote will render too.');
+    } else {
+      setNote(note, 'Increment the count, then toggle React Compiler to compare render counts.');
+    }
+
+    if (flash) flashActive(this);
   }
 }
 
-class SignalGraphDemo extends HTMLElement {
+class ReactVsSignalryDemo extends HTMLElement {
   constructor() {
     super();
-    this.state = { count: 0, firstName: 'Ada', lastName: 'Lovelace', firstToggle: false, lastToggle: false };
-    this.computed = { doubled: 0, fullName: 'Ada Lovelace' };
-    this.effectRuns = 1;
-    this.calc();
+    this.count = 0;
   }
-  calc() { this.computed.doubled = this.state.count * 2; this.computed.fullName = `${this.state.firstName} ${this.state.lastName}`; }
-  connectedCallback() { this.render(); }
-  flash(id) { const el = this.querySelector(`[data-graph="${id}"]`); if (!el) return; el.classList.remove('is-flashing'); void el.offsetWidth; el.classList.add('is-flashing'); setTimeout(() => el.classList.remove('is-flashing'), 800); }
-  incCount() {
-    this.state.count += 1; this.calc(); this.effectRuns += 1;
-    this.querySelector('[data-val="count"]').textContent = this.state.count;
-    this.querySelector('[data-val="doubled"]').textContent = this.computed.doubled;
-    this.querySelector('[data-val="effect-runs"]').textContent = `${this.effectRuns} runs`;
-    this.querySelector('[data-val="effect-preview"]').textContent = `count=${this.state.count} doubled=${this.computed.doubled}`;
-    this.flash('count'); this.flash('doubled'); this.flash('effect');
+
+  connectedCallback() {
+    this.render();
+    this.update();
   }
-  toggleFirst() {
-    this.state.firstToggle = !this.state.firstToggle; this.state.firstName = this.state.firstToggle ? 'Grace' : 'Ada'; this.calc();
-    this.querySelector('[data-val="firstName"]').textContent = this.state.firstName;
-    this.querySelector('[data-val="fullName"]').textContent = this.computed.fullName;
-    this.flash('firstName'); this.flash('fullName');
+
+  panel(side) {
+    const title = side === 'react' ? 'React + Compiler' : 'Signalry';
+    const valueKey = side === 'react' ? 'react-count' : 'signalry-count';
+    return `
+      <div class="demo-panel">
+        <h3 class="demo-panel-title">${title}</h3>
+        <div class="org">
+          <div class="org-node" data-node="${side}-app">
+            <span class="org-node-name">App</span>
+            <span class="org-node-meta" data-renders="${side}-app"></span>
+          </div>
+          <div class="org-children" style="--n:2">
+            <div class="org-branch">
+              <div class="org-node" data-node="${side}-layout">
+                <span class="org-node-name">Layout</span>
+                <span class="org-node-meta" data-renders="${side}-layout"></span>
+              </div>
+              <div class="org-children" style="--n:1">
+                <div class="org-branch">
+                  <div class="org-node" data-node="${side}-counttext">
+                    <span class="org-node-label">
+                      <span class="org-node-name">CountText</span>
+                      <span class="org-node-detail">count = <span data-val="${valueKey}">0</span></span>
+                    </span>
+                    <span class="org-node-meta" data-renders="${side}-counttext"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="org-branch">
+              <div class="org-node" data-node="${side}-sidebar">
+                <span class="org-node-name">Sidebar</span>
+                <span class="org-node-meta" data-renders="${side}-sidebar"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
   }
-  toggleLast() {
-    this.state.lastToggle = !this.state.lastToggle; this.state.lastName = this.state.lastToggle ? 'Hopper' : 'Lovelace'; this.calc();
-    this.querySelector('[data-val="lastName"]').textContent = this.state.lastName;
-    this.querySelector('[data-val="fullName"]').textContent = this.computed.fullName;
-    this.flash('lastName'); this.flash('fullName');
-  }
+
   render() {
     this.innerHTML = `
       <div class="explainer">
         <div class="explainer-header">
-          <span class="explainer-title">Signals — only what read it updates</span>
+          <span class="explainer-label">React vs Signalry</span>
         </div>
         <div class="explainer-body">
-          <div class="graph">
-            <div class="graph-row">
-              <div class="graph-node" data-graph="count"><span class="graph-node-type">signal</span><span class="graph-node-value">count = <span data-val="count">${this.state.count}</span></span></div>
-              <span class="graph-edge">→</span>
-              <div class="graph-node" data-graph="doubled"><span class="graph-node-type">computed</span><span class="graph-node-value">doubled = <span data-val="doubled">${this.computed.doubled}</span></span><span class="graph-node-desc">count * 2</span></div>
-              <span class="graph-edge">→</span>
-              <div class="graph-node" data-graph="effect"><span class="graph-node-type">effect</span><span class="graph-node-value" data-val="effect-runs">${this.effectRuns} runs</span><span class="graph-node-desc" data-val="effect-preview">count=${this.state.count} doubled=${this.computed.doubled}</span></div>
-            </div>
-            <div class="graph-row">
-              <div class="graph-node" data-graph="firstName"><span class="graph-node-type">signal</span><span class="graph-node-value"><span data-val="firstName">${this.state.firstName}</span></span></div>
-              <div class="graph-node" data-graph="lastName"><span class="graph-node-type">signal</span><span class="graph-node-value"><span data-val="lastName">${this.state.lastName}</span></span></div>
-              <span class="graph-edge">→</span>
-              <div class="graph-node" data-graph="fullName"><span class="graph-node-type">computed</span><span class="graph-node-value" data-val="fullName">${this.computed.fullName}</span><span class="graph-node-desc">first + last</span></div>
-            </div>
-            <div class="controls">
-              <button data-action="inc" data-variant="primary" type="button">count ++</button>
-              <button data-action="first" data-variant="tertiary" type="button">toggle firstName</button>
-              <button data-action="last" data-variant="tertiary" type="button">toggle lastName</button>
-            </div>
+          <div class="demo-split">
+            ${this.panel('react')}
+            ${this.panel('signalry')}
           </div>
-          <p class="explainer-caption">Write triggers only dependents. Changing count never touches fullName because it never read count. No VDOM diff, no component re-run — just the graph.</p>
         </div>
+        <div class="controls">
+          <button type="button" data-action="increment" data-variant="primary">Increment count</button>
+        </div>
+        <p class="demo-note" role="status" data-note></p>
       </div>
     `;
-    this.querySelector('[data-action="inc"]')?.addEventListener('click', () => this.incCount());
-    this.querySelector('[data-action="first"]')?.addEventListener('click', () => this.toggleFirst());
-    this.querySelector('[data-action="last"]')?.addEventListener('click', () => this.toggleLast());
+
+    this.querySelector('[data-action="increment"]').addEventListener('click', () => {
+      this.count += 1;
+      this.update(true);
+    });
+  }
+
+  update(flash = false) {
+    const n = this.count;
+    const reactRenders = renderLabel(n + 1);
+
+    for (const key of ['app', 'layout', 'counttext']) setText(this.querySelector(`[data-renders="react-${key}"]`), reactRenders);
+    setText(this.querySelector('[data-renders="react-sidebar"]'), renderLabel(1));
+    setText(this.querySelector('[data-renders="signalry-app"]'), renderLabel(1));
+    setText(this.querySelector('[data-renders="signalry-layout"]'), renderLabel(1));
+    setText(this.querySelector('[data-renders="signalry-counttext"]'), reactRenders);
+    setText(this.querySelector('[data-renders="signalry-sidebar"]'), renderLabel(1));
+    setText(this.querySelector('[data-val="react-count"]'), String(n));
+    setText(this.querySelector('[data-val="signalry-count"]'), String(n));
+
+    const react = ['app', 'layout', 'counttext', 'sidebar'].reduce((nodes, key) => {
+      nodes[key] = this.querySelector(`[data-node="react-${key}"]`);
+      return nodes;
+    }, {});
+    const signalry = ['app', 'layout', 'counttext', 'sidebar'].reduce((nodes, key) => {
+      nodes[key] = this.querySelector(`[data-node="signalry-${key}"]`);
+      return nodes;
+    }, {});
+
+    for (const node of [...Object.values(react), ...Object.values(signalry)]) setActive(node, false);
+
+    if (n > 0) {
+      for (const key of ['app', 'layout', 'counttext']) setActive(react[key], true);
+      setActive(react.sidebar, false, true);
+      setActive(signalry.counttext, true);
+      for (const key of ['app', 'layout', 'sidebar']) setActive(signalry[key], false, true);
+    }
+
+    const note = this.querySelector('[data-note]');
+    setNote(note, n === 0
+      ? 'On React, <code>count</code> lives in <code>App</code> and is passed down. On Signalry, only <code>CountText</code> reads it.'
+      : `Both CountText nodes show count = ${n}. React re-rendered <code>App</code>, <code>Layout</code>, and <code>CountText</code>; Signalry re-rendered only <code>CountText</code>.`);
+
+    if (flash) flashActive(this);
   }
 }
 
 class FieldSubscriptionDemo extends HTMLElement {
-  constructor() { super(); this.store = { count: 0, name: 'Ada' }; this.renders = { count: 1, name: 1, broad: 1 }; }
-  connectedCallback() { this.render(); }
-  flashPanel(id) { const el = this.querySelector(`[data-panel="${id}"]`); if (!el) return; el.classList.remove('is-flashing'); void el.offsetWidth; el.classList.add('is-flashing'); setTimeout(() => el.classList.remove('is-flashing'), 800); }
-  incCount() {
-    this.store.count += 1; this.renders.count += 1; this.renders.broad += 1;
-    this.querySelector('[data-val="store-count"]').textContent = this.store.count;
-    this.querySelector('[data-renders="field-count"]').textContent = `${this.renders.count} renders`;
-    this.querySelector('[data-renders="broad"]').textContent = `${this.renders.broad} renders`;
-    this.flashPanel('count'); this.flashPanel('broad');
+  constructor() {
+    super();
+    this.mode = 'whole';
+    this.count = 0;
+    this.name = 'Ada';
+    this.renders = { count: 1, name: 1 };
+    this.last = null;
   }
-  toggleName() {
-    this.store.name = this.store.name === 'Ada' ? 'Grace' : 'Ada'; this.renders.name += 1; this.renders.broad += 1;
-    this.querySelector('[data-val="store-name"]').textContent = this.store.name;
-    this.querySelector('[data-renders="field-name"]').textContent = `${this.renders.name} renders`;
-    this.querySelector('[data-renders="broad"]').textContent = `${this.renders.broad} renders`;
-    this.flashPanel('name'); this.flashPanel('broad');
+
+  connectedCallback() {
+    this.render();
+    this.update();
   }
+
   render() {
     this.innerHTML = `
       <div class="explainer">
         <div class="explainer-header">
-          <span class="explainer-title">Store — field vs broad (even with Compiler)</span>
+          <span class="explainer-label">Field subscriptions</span>
+          <div class="demo-modes" role="group" aria-label="Subscription mode">
+            <button type="button" data-mode="whole" aria-pressed="true">Whole store</button>
+            <button type="button" data-mode="selector" aria-pressed="false">Selector</button>
+            <button type="button" data-mode="field" aria-pressed="false">Field signal</button>
+          </div>
         </div>
         <div class="explainer-body">
-          <div class="compare-grid">
-            <div class="compare-panel">
-              <div class="compare-panel-header">Field-level (Signalry)</div>
-              <div class="compare-panel-body">
-                <div class="graph-node" data-panel="count"><span class="graph-node-type">reads store.count</span><span class="graph-node-value">Count = <span data-val="store-count">${this.store.count}</span></span><span class="graph-node-desc" data-renders="field-count">${this.renders.count} renders</span></div>
-                <div class="graph-node" data-panel="name"><span class="graph-node-type">reads store.name</span><span class="graph-node-value">Name = <span data-val="store-name">${this.store.name}</span></span><span class="graph-node-desc" data-renders="field-name">${this.renders.name} renders</span></div>
-                <p class="compare-note">count change doesn't flash Name.</p>
-              </div>
+          <div class="org">
+            <div class="org-node">
+              <span class="org-node-label">
+                <span class="org-node-name">store</span>
+                <span class="org-node-detail">count, name</span>
+              </span>
             </div>
-            <div class="compare-panel">
-              <div class="compare-panel-header">Broad subscription — Compiler can't fix</div>
-              <div class="compare-panel-body">
-                <div class="graph-node" data-panel="broad"><span class="graph-node-type">reads whole store</span><span class="graph-node-value">Any write re-renders</span><span class="graph-node-desc" data-renders="broad">${this.renders.broad} renders</span></div>
-                <p class="compare-note">Compiler memoizes computations, not subscription granularity. Every subscriber still wakes.</p>
+            <div class="org-children" style="--n:2">
+              <div class="org-branch">
+                <div class="org-node" data-field="count">
+                  <span class="org-node-label">
+                    <span class="org-node-name">CountDisplay</span>
+                    <span class="org-node-detail">count = <span data-val="count">0</span></span>
+                  </span>
+                  <span class="org-node-meta" data-meta="count"></span>
+                </div>
+              </div>
+              <div class="org-branch">
+                <div class="org-node" data-field="name">
+                  <span class="org-node-label">
+                    <span class="org-node-name">NameDisplay</span>
+                    <span class="org-node-detail">name = <span data-val="name">Ada</span></span>
+                  </span>
+                  <span class="org-node-meta" data-meta="name"></span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="controls">
-            <button data-action="inc-count" data-variant="primary" type="button">count ++</button>
-            <button data-action="toggle-name" data-variant="tertiary" type="button">toggle name</button>
-          </div>
-          <p class="explainer-caption">Compiler auto-memoizes derived values, but it doesn't change that <code>getState()</code> subscribers wake on any field. Field signals solve granularity, not just memoization.</p>
         </div>
+        <div class="controls">
+          <button type="button" data-action="count" data-variant="primary">Increment count</button>
+          <button type="button" data-action="name" data-variant="tertiary">Change name</button>
+        </div>
+        <p class="demo-note" role="status" data-note></p>
       </div>
     `;
-    this.querySelector('[data-action="inc-count"]')?.addEventListener('click', () => this.incCount());
-    this.querySelector('[data-action="toggle-name"]')?.addEventListener('click', () => this.toggleName());
+
+    this.querySelectorAll('[data-mode]').forEach((button) => {
+      button.addEventListener('click', () => {
+        this.mode = button.dataset.mode;
+        this.renders = { count: 1, name: 1 };
+        this.last = null;
+        this.update();
+      });
+    });
+
+    this.querySelector('[data-action="count"]').addEventListener('click', () => {
+      this.count += 1;
+      this.last = 'count';
+      this.renders.count += 1;
+      if (this.mode === 'whole') this.renders.name += 1;
+      this.update(true);
+    });
+
+    this.querySelector('[data-action="name"]').addEventListener('click', () => {
+      this.name = this.name === 'Ada' ? 'Grace' : 'Ada';
+      this.last = 'name';
+      this.renders.name += 1;
+      if (this.mode === 'whole') this.renders.count += 1;
+      this.update(true);
+    });
+  }
+
+  update(flash = false) {
+    setText(this.querySelector('[data-val="count"]'), String(this.count));
+    setText(this.querySelector('[data-val="name"]'), this.name);
+
+    this.querySelectorAll('[data-mode]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === this.mode));
+    });
+
+    for (const field of ['count', 'name']) {
+      const row = this.querySelector(`[data-field="${field}"]`);
+      const changed = this.last === field;
+      const active = this.last !== null && (this.mode === 'whole' || changed);
+      const muted = this.last !== null && !active;
+      setActive(row, active, muted);
+
+      let meta = renderLabel(this.renders[field]);
+      if (this.last !== null && !changed) {
+        if (this.mode === 'selector') meta += ' · selector ran';
+        else if (this.mode === 'field') meta += ' · not woken';
+      }
+      setText(this.querySelector(`[data-meta="${field}"]`), meta);
+    }
+
+    const note = this.querySelector('[data-note]');
+    if (this.last === null) {
+      const modeNotes = {
+        whole: 'Both components subscribe to the whole store, so any write re-renders both.',
+        selector: 'Both selectors run on every write, but only the component whose field changed re-renders.',
+        field: 'Each component reads one field signal, so a write wakes only the component that read it.',
+      };
+      setNote(note, modeNotes[this.mode]);
+      return;
+    }
+
+    if (this.mode === 'whole') {
+      const value = this.last === 'count' ? `Count is now ${this.count}` : `Name is now ${this.name}`;
+      setNote(note, `${value}. Both <code>CountDisplay</code> and <code>NameDisplay</code> re-rendered because they subscribe to the whole store.`);
+    } else if (this.mode === 'selector') {
+      const active = this.last === 'count' ? 'CountDisplay' : 'NameDisplay';
+      const quiet = this.last === 'count' ? 'NameDisplay' : 'CountDisplay';
+      const value = this.last === 'count' ? `Count is now ${this.count}` : `Name is now ${this.name}`;
+      setNote(note, `${value}. Only <code>${active}</code> re-rendered; <code>${quiet}</code>'s selector ran and saw no change.`);
+    } else {
+      const active = this.last === 'count' ? 'CountDisplay' : 'NameDisplay';
+      const quiet = this.last === 'count' ? 'NameDisplay' : 'CountDisplay';
+      const field = this.last === 'count' ? 'count' : 'name';
+      const value = this.last === 'count' ? `Count is now ${this.count}` : `Name is now ${this.name}`;
+      setNote(note, `${value}. Only <code>${active}</code> re-rendered; <code>${quiet}</code> never read <code>${field}</code>.`);
+    }
+
+    if (flash) flashActive(this);
   }
 }
 
-if (!customElements.get('react-cascade-demo')) customElements.define('react-cascade-demo', ReactCascadeDemo);
-if (!customElements.get('signal-graph-demo')) customElements.define('signal-graph-demo', SignalGraphDemo);
-if (!customElements.get('field-subscription-demo')) customElements.define('field-subscription-demo', FieldSubscriptionDemo);
+const RESTAURANT_SCREENS = [
+  { id: 'kitchen', name: 'Kitchen', needed: true },
+  { id: 'drinks', name: 'Drinks', needed: false },
+  { id: 'billing', name: 'Billing', needed: false },
+  { id: 'table', name: 'Table 4', needed: true },
+];
+
+class RestaurantSystem extends HTMLElement {
+  constructor() {
+    super();
+    this.step = 0;
+    this.compilerOn = true;
+  }
+
+  connectedCallback() {
+    this.render();
+    this.update();
+  }
+
+  rows(side) {
+    return RESTAURANT_SCREENS.map(({ id, name }) => `
+      <div class="org-branch" role="listitem">
+        <div class="org-node" data-${side}="${id}">
+          <span class="org-node-name">${name}</span>
+          <span class="org-node-meta"></span>
+        </div>
+      </div>`).join('');
+  }
+
+  render() {
+    this.innerHTML = `
+      <div class="explainer">
+        <div class="explainer-header">
+          <span class="explainer-label">Restaurant system</span>
+          <label class="explainer-toggle">
+            <input type="checkbox" data-action="compiler"${this.compilerOn ? ' checked' : ''}>
+            React Compiler
+          </label>
+        </div>
+        <div class="demo-stack">
+          <div class="demo-panel">
+            <h3 class="demo-panel-title">React</h3>
+            <div class="org">
+              <div class="org-node" data-react="restaurant">
+                <span class="org-node-name">Restaurant</span>
+                <span class="org-node-meta"></span>
+              </div>
+              <div class="org-children" role="list" style="--n:4">${this.rows('react')}</div>
+            </div>
+          </div>
+          <div class="demo-panel">
+            <h3 class="demo-panel-title">Signals</h3>
+            <div class="org">
+              <div class="org-node" data-signals="orders">
+                <span class="org-node-name">orders</span>
+                <span class="org-node-meta"></span>
+              </div>
+              <div class="org-children" role="list" style="--n:4">${this.rows('signals')}</div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" data-action="next" data-variant="primary" class="demo-next"></button>
+          <button type="button" data-action="back" data-variant="tertiary">Back</button>
+        </div>
+        <p class="demo-note" role="status" data-note></p>
+      </div>
+    `;
+
+    this.querySelector('[data-action="next"]').addEventListener('click', () => {
+      this.step = (this.step + 1) % 4;
+      this.update(true);
+    });
+
+    this.querySelector('[data-action="back"]').addEventListener('click', () => {
+      if (this.step === 0) return;
+      const back = this.querySelector('[data-action="back"]');
+      const hadFocus = document.activeElement === back;
+      this.step -= 1;
+      this.update(true);
+      if (hadFocus && back.disabled) this.querySelector('[data-action="next"]').focus();
+    });
+
+    this.querySelector('[data-action="compiler"]').addEventListener('change', (event) => {
+      this.compilerOn = event.currentTarget.checked;
+      this.update(true);
+    });
+  }
+
+  setNode(side, id, meta, active, muted) {
+    const el = this.querySelector(`[data-${side}="${id}"]`);
+    if (!el) return;
+    setText(el.querySelector('.org-node-meta'), meta);
+    setActive(el, active, muted);
+  }
+
+  update(flash = false) {
+    const step = this.step;
+    const rootActive = step === 1 || step === 2;
+    const rootMuted = step === 0 || step === 3;
+
+    this.setNode('react', 'restaurant',
+      ['state owner', 'state updated', 'component ran', 'component ran'][step],
+      rootActive, rootMuted);
+    this.setNode('signals', 'orders',
+      ['signal', 'value updated', 'notified 2', 'notified 2'][step],
+      rootActive, rootMuted);
+
+    for (const { id, needed } of RESTAURANT_SCREENS) {
+      let reactMeta;
+      let reactActive;
+      let reactMuted;
+      let signalsMeta;
+      let signalsActive;
+      let signalsMuted;
+
+      if (step < 2) {
+        reactMeta = signalsMeta = 'waiting';
+        reactActive = signalsActive = false;
+        reactMuted = signalsMuted = true;
+      } else if (needed) {
+        reactMeta = step === 2 ? 'ran' : 'screen updated';
+        signalsMeta = step === 2 ? 'notified' : 'screen updated';
+        reactActive = signalsActive = true;
+        reactMuted = signalsMuted = false;
+      } else {
+        reactMeta = this.compilerOn ? 'skipped' : 'ran, no change';
+        reactActive = step === 2 && !this.compilerOn;
+        reactMuted = !reactActive;
+        signalsMeta = 'not subscribed';
+        signalsActive = false;
+        signalsMuted = true;
+      }
+
+      this.setNode('react', id, reactMeta, reactActive, reactMuted);
+      this.setNode('signals', id, signalsMeta, signalsActive, signalsMuted);
+    }
+
+    this.querySelector('[data-action="next"]').textContent =
+      ['Place order', 'Run code', 'Update screens', 'Start over'][step];
+    this.querySelector('[data-action="back"]').disabled = step === 0;
+
+    const note = this.querySelector('[data-note]');
+    const text = this.statusText();
+    if (note.textContent !== text) note.textContent = text;
+
+    if (flash) flashActive(this);
+  }
+
+  statusText() {
+    if (this.step === 0) return 'Place an order to start.';
+    if (this.step === 1) return 'Order saved. Run the code to see which parts update.';
+    if (this.step === 2) {
+      return this.compilerOn
+        ? 'React ran Restaurant, Kitchen and Table 4. Signals notified Kitchen and Table 4.'
+        : 'React ran all five components. Signals notified Kitchen and Table 4.';
+    }
+
+    return this.compilerOn
+      ? 'Kitchen and Table 4 screens updated in both. React skipped Drinks and Billing.'
+      : 'Kitchen and Table 4 screens updated in both. React ran Drinks and Billing with no change.';
+  }
+}
+
+const defineOnce = (name, constructor) => {
+  if (!customElements.get(name)) customElements.define(name, constructor);
+};
+
+defineOnce('signal-graph-demo', SignalGraphDemo);
+defineOnce('react-cascade-demo', ReactCascadeDemo);
+defineOnce('react-vs-signalry-demo', ReactVsSignalryDemo);
+defineOnce('field-subscription-demo', FieldSubscriptionDemo);
+defineOnce('restaurant-system', RestaurantSystem);

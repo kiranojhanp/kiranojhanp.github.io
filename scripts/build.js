@@ -55,11 +55,11 @@ async function build() {
   for (const post of published) {
     written.push(
       write(
-        path.join(output, 'posts', post.slug, 'index.html'),
+        path.join(output, 'writing', post.slug, 'index.html'),
         page('post', { post, currentSection: 'writing' }, {
           title: `${post.title} | ${site.name}`,
           description: post.summary,
-          canonical: `${site.url}/posts/${post.slug}/`,
+          canonical: `${site.url}/writing/${post.slug}/`,
           ogType: 'article',
         }),
       ),

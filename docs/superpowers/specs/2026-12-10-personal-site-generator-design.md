@@ -161,7 +161,7 @@ the Action fails loudly instead of deploying a broken page.
 | --- | --- | --- |
 | `/` | `home.hbs` | intro, selected work, latest 3 posts |
 | `/writing/` | `writing.hbs` | all published posts, newest first |
-| `/posts/<slug>/` | `post.hbs` | one post |
+| `/writing/<slug>/` | `post.hbs` | one post |
 
 Urls are produced by one helper, so no page hand-writes a post link.
 
