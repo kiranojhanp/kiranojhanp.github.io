@@ -2,7 +2,7 @@
 title: Your Demo Is Not Evidence Anymore
 date: 2026-12-11
 draft: false
-summary: A working demo used to prove a team had built something. Now anyone can make one in a weekend, so the proof has to come from somewhere else.
+summary: Working demos used to prove a team could build. Now anyone can make one in a weekend, so the proof has to come from somewhere else.
 ---
 
 A working demo used to mean something. It told a buyer you'd spent months building real software.

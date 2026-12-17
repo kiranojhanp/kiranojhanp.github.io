@@ -2,7 +2,7 @@
 title: "Let the Fetcher Validate"
 date: 2026-10-14
 draft: false
-summary: "TypeScript ends where the network begins, so every response is untyped until something checks it. Put runtime validation at the boundary, in the fetcher or the RPC layer, and share one Zod schema between server and client for end-to-end types and a runtime guarantee. Prapti makes the fetch side a thin wrapper over native fetch."
+summary: "TypeScript stops at the network. Prapti puts a shared Zod schema at the fetcher boundary, making end-to-end types a runtime guarantee."
 ---
 
 Here is the most expensive line of TypeScript in most applications:

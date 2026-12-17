@@ -2,7 +2,7 @@
 title: "You Probably Don’t Need an ORM in 2026"
 date: 2026-06-15
 draft: false
-summary: "Writing SQL is cheaper now, but validation, types and the same repetitive query assembly still cost time. I built PgBuddy as a validation-first helper over postgres.js for the common majority of queries, with schemas generated deterministically from PostgreSQL by Kanel or Yeti and raw SQL as the deliberate stopping point. Here is how it works, how it compares, and when not to use it."
+summary: "SQL is cheaper than an ORM in 2026. PgBuddy adds typed, validated helpers over postgres.js; schemas come from PostgreSQL and raw SQL is the escape hatch."
 ---
 
 SQL is over fifty years old, and it is still the language every PostgreSQL query ends up in. Most database libraries for JavaScript begin from the opposite premise: that you should not write it yourself. Knex.js turns queries into method chains. Prisma generates a client from its own schema language. Drizzle and Kysely give you TypeScript-shaped query builders. Each adds a vocabulary between your application and the database.

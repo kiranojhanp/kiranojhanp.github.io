@@ -2,7 +2,7 @@
 title: "Stop Letting Your ORM Own the Schema"
 date: 2026-11-01
 draft: false
-summary: "Schema tools got the syntax right and then attached a runtime. Prisma, Drizzle, DBML and ZenStack each build a world around the schema; Yeti borrows the ergonomics and exports plain SQL, TypeScript and Zod instead. Write once, export everywhere: a file you own, not a framework that owns your application."
+summary: "Prisma, Drizzle, DBML and ZenStack all want to own your schema. Yeti borrows their syntax and exports plain SQL, TypeScript and Zod instead."
 ---
 
 Every application has a database schema. In most codebases it exists in at least four places: the SQL the database actually runs, the migrations that got it there, the ORM models or schema files checked into the repository, and the TypeScript interfaces and runtime validators the application imports. None of those is wrong on its own. They are copies, and copies drift.
