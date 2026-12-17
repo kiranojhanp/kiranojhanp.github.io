@@ -13,7 +13,7 @@ The usual response is another layer. An ORM generates a client from its own sche
 
 I built [Yeti](https://github.com/kiranojhanp/yeti) around a smaller idea. Let the schema be the source. Write it once in a `.yeti` file, parse it into one typed AST, validate that AST, and generate everything else from it: DDL for four databases, plain-SQL migrations, TypeScript interfaces, Zod schemas, editor diagnostics and diagrams. No runtime, no query builder, no migration framework to adopt. A schema language and an ecosystem of small packages around it.
 
-That idea is the thread running through what follows. I'll start with why schema drift is a reliability problem. Then I'll present Yeti, its philosophy of write once, export everywhere, and how it compares with Prisma, Drizzle, DBML and ZenStack. From there I'll walk through what it generates, the guards that keep it honest, how migrations stay plain SQL, and the editor built on the same core. I'll finish with what changes in practice, the objections, and where Yeti stops. You do not need to know anything about Yeti to follow along.
+That idea is the thread running through what follows. I'll start with why schema drift is a reliability problem. Then I'll present Yeti and its philosophy of write once, export everywhere, show what one schema actually produces, and explain how migrations stay plain SQL. After that I'll compare it with Prisma, Drizzle, DBML and ZenStack, then finish with what changes in practice, the objections, and where Yeti stops. You do not need to know anything about Yeti to follow along.
 
 ## Why schema drift is a reliability problem
 
@@ -46,11 +46,15 @@ You write the schema once. The toolchain exports everything else that depends on
 
 Every export comes from the same AST. The parser, generators, differ, type generator, language server and diagram do not keep private models of what your schema means; they read the same declarations and the same attributes. Change one column in the `.yeti` file and every export moves with it, or a check tells you before the change ships.
 
-The exports are ordinary files. SQL you can read and run with `psql` or hand to a migration runner. TypeScript and Zod you commit next to your application code. JSON you can inspect or pipe into another tool. None of them needs a Yeti package at runtime, and none of them stops working if you stop using Yeti. That is what "export" means here: not data behind an API, but source files in standard formats. Yeti is at its most useful when the schema has one home and the application around it keeps its freedom.
+The exports are ordinary files. SQL you can read and run with `psql` or hand to a migration runner. TypeScript and Zod you commit next to your application code. JSON you can inspect or pipe into another tool. None of them needs a Yeti package at runtime, and none of them stops working if you stop using Yeti. That is what "export" means here: not data behind an API, but source files in standard formats.
 
-## One file, one AST
+The syntax is deliberately familiar. If you have used Prisma's schema file or DBML, the shape will feel known: namespaces, entities, fields, attributes, defaults, enums, relations, editor completion and a formatter. What Yeti borrows is the ergonomics. What it leaves behind is the assumption that a schema tool should also own your application. There is no generated client, no query API, no runtime, no migration engine and no required project layout. The output is SQL, TypeScript and Zod, and the architecture around it stays yours.
 
-Here is a schema for a small blog:
+That is what I mean when I say Yeti does not hold you hostage for the sake of developer-friendly syntax. A tool that is hard to leave is not a feature; it is a liability. Good developer experience should give you more freedom than you had before, not a framework you did not ask for.
+
+## One schema, plain outputs
+
+Here is the schema for a small blog:
 
 ```yeti blog
 namespace app:
@@ -75,85 +79,16 @@ namespace app:
 ref posts.author_id > users.id [onDelete: cascade]
 ```
 
-A `namespace` groups entities and becomes a database schema where the engine has them. An `entity` is a table. A field is a column, `!` means `NOT NULL`, and `@pk`, `@unique`, `@default(now())` and `@email` are attributes. The `enum role:` block defines the enum values, and the `ref` line declares a relationship between `posts` and `users`, including its `ON DELETE` action.
+A `namespace` groups entities and becomes a database schema where the engine has them. An `entity` is a table. A field is a column, `!` means `NOT NULL`, and the `@` attributes carry keys, defaults, validation and documentation. The `ref` declares a relationship and its `ON DELETE` action. The rest of the language covers the DDL you would expect from a schema tool — keys, constraints, indexes, enums, views, partials and imports — with a formatter and semantic validation.
 
-If you can read SQL, you can read the schema. Indentation is for people; Yeti is whitespace-insensitive and the formatter applies two spaces per level. Comments with `#` are preserved by the formatter, `///` doc comments become hover text and generated JSDoc, and `@note(...)` becomes SQL comments where the database supports them.
-
-The language covers the parts of a schema that otherwise get retyped from tool to tool:
-
-- **Keys and constraints.** Primary keys, named unique constraints and check constraints, composite keys, defaults, referential actions, and indexes with options for access method, sort order, prefix length, clustering, partial `where` predicates, expression indexes and full-text search.
-- **Reuse.** `partial timestamps:` defines a field bundle once and `~timestamps` includes it in any entity. `type email = varchar(255)` names a reusable type; `type address:` declares a PostgreSQL composite type. `view active_users:` declares a read-only view with a raw SQL body.
-- **Enums and validation.** An enum becomes a native `CREATE TYPE ... AS ENUM` on PostgreSQL, inline `ENUM(...)` on MySQL, and `TEXT`/`NVARCHAR` plus a `CHECK` on SQLite and SQL Server. `@email`, `@length(8, 64)`, `@gte(0)` and cross-field checks become Zod constraints and, where the dialect can express them, SQL `CHECK` constraints. `@check('total >= 0', name: 'total_positive')` is raw SQL for the database only.
-- **Documentation and lifecycle.** `///` doc comments, `@note(...)`, `@map`, `@updated_at`, `@on_create(uuid())` and `@on_update(now())` carry documentation and ownership into SQL comments, JSDoc and hover text. They do not generate update triggers.
-- **Multiple files.** `use * from './base'` or `import './base'` merges namespaces from another file. Missing files and cycles produce `PROJECT.IMPORT_NOT_FOUND` and `PROJECT.IMPORT_CYCLE` diagnostics.
-
-Underneath, `@yeti-org/parse` uses [Chevrotain](https://chevrotain.io/) and produces a typed AST plus diagnostics with source locations. The parser recovers after mistakes, so one bad field does not hide the rest of the file, and attribute parameters carry their kinds, so a generator can tell `@default('42')`, `@default(42)` and `@default(now())` apart without guessing.
-
-That AST is the contract of the ecosystem. Parser, generators, differ, type generator, language server and diagram read the same nodes; every package is usable on its own, and none depends on the CLI. There is one parser and one AST behind the CLI, the editor, the playground and the diagram, so a schema cannot mean different things in different tools.
-
-### One relationship, one name
-
-Relationships are where schema languages usually accumulate competing representations: an inline foreign key here, a relation field there, a back-relation guessed from an array. Yeti declares one once:
-
-```yeti
-ref posts.author_id > users.id [onDelete: cascade]
-```
-
-That line yields the PostgreSQL foreign-key constraint **and** the TypeScript relationship properties (`Post.author: Users` on the foreign-key side, `Users.posts: Posts[]` on the inverse side), plus the Zod ones when relations are enabled. The operators cover cardinality: `>` many-to-one, `<` one-to-many, `-` one-to-one (which also adds a unique constraint), `<>` many-to-many (a join table, or an existing entity through `through:`). Endpoints can be composite or namespace-qualified.
-
-Names are inferred, never silently invented. A single-column `author_id` becomes `author`; collisions raise `VALIDATE.RELATION_PROPERTY_COLLISION` and ask for `as:` or `inverse:` rather than appending a number. One resolved model (`resolveRelationships(ast)` in `@yeti-org/parse`) feeds validation, SQL expansion, TypeScript/Zod generation and the diagram, so those outputs cannot disagree about what a relationship is.
-
-## It gives you syntax, not an architecture
-
-The freedom is deliberate, and so is the familiar syntax. If you have used Prisma's schema file, DBML or another DX-focused database tool, the shape of a `.yeti` file will feel known: namespaces, entities, fields, attributes, defaults, enums, relations, completion and diagnostics in the editor, a formatter. That familiarity is a feature. A schema language should be pleasant to write and easy to review.
-
-What Yeti borrows is the ergonomics. What it leaves behind is the assumption that a schema tool should also own your application. There is no generated client, no query API, no runtime, no migration engine and no required project layout. The output is SQL, TypeScript and Zod: formats that fit into whatever architecture you already chose. Use repositories or direct SQL. Build a monolith, services, a server-rendered app or a separate API. Query through [PgBuddy](/writing/you-probably-dont-need-an-orm-in-2026/), postgres.js, another query layer or raw SQL. [Validate with Zod at the fetcher](/writing/let-the-fetcher-validate/). Yeti supplies the schema and its exports; the application stays yours.
-
-That is what I mean when I say Yeti does not hold you hostage for the sake of developer-friendly syntax. You can take the syntax and the generated artefacts and leave everything else. If you outgrow Yeti, you still have plain SQL migrations, TypeScript interfaces and Zod schemas; there is no runtime to unpick. A tool that is hard to leave is not a feature; it is a liability. Good developer experience should give you more freedom than you had before, not a framework you did not ask for.
-
-## How it compares to Prisma, Drizzle, DBML and ZenStack
-
-It is tempting to file Yeti next to the schema feature of an ORM. The overlap is the syntax; the disagreement is scope. The useful question is what each tool wants to own.
-
-| Tool | What the schema is for | What ships in your app | What it decides |
-| --- | --- | --- | --- |
-| **Prisma** | A schema that generates Prisma Client, with Prisma Migrate alongside | Prisma Client runtime | Schema syntax, client API, migration workflow |
-| **Drizzle** | TypeScript table definitions for its query builder and migration kit | `drizzle-orm` runtime | The schema is application code; query API |
-| **DBML** | Markup for documentation, diagrams and export | Nothing | A documentation model; the DDL workflow lives elsewhere |
-| **ZenStack** | A Prisma schema extended with access policies, auth and plugins | ZenStack and Prisma runtimes | The application access model |
-| **Yeti** | A schema source that compiles to SQL, types and validators | Nothing | The schema layer only |
-
-**Prisma** deserves credit for proving a schema file could be pleasant to read and edit. Yeti borrows that lesson; the difference is where the schema goes. Prisma's schema produces a client. That is a fine deal if you want Prisma Client, its query API and its migration workflow. If you write SQL through another helper, you end up with a schema for Prisma and a second path for the queries that matter. It is a coherent all-in choice, not a layer you lift out.
-
-**Drizzle** goes the other way: the schema is TypeScript, and its types come from TypeScript. Inside a TypeScript codebase committed to its query builder, that is a strong fit. It also makes the schema application code tied to that runtime; switching database means rewriting table definitions, and another language has no schema to read.
-
-**DBML** is the closest in spirit. Clean, ORM-free markup with good diagram and documentation features, and it asks for no runtime. But it is documentation-first: no schema diff, no TypeScript or Zod generation and no schema-aware language server in the box, so the rest of the DDL workflow is assembled from other tools.
-
-**ZenStack** takes Prisma's schema and pushes further into the application: access policies, authentication, validation, plugins. If you want policy written in the schema, that is powerful. It is the opposite direction from Yeti, which keeps the schema a description of the database and leaves authorization to the application.
-
-The argument here is not that any of these are bad trades. It is narrower: the ergonomics of a schema language should not require buying the rest of the architecture. Yeti borrows the syntax and returns plain SQL, TypeScript and Zod. You still choose the query layer, the migration runner and the framework. The [source comparison](https://github.com/kiranojhanp/yeti/blob/main/docs/comparison.md) goes deeper feature by feature.
-
-## Generate SQL you can read and run
-
-`yeti generate schema.yeti --dialect postgres` turns the blog schema into PostgreSQL DDL. It is ordinary DDL, with no wrapper, no metadata table and no runtime dependency:
+`yeti generate schema.yeti --dialect postgres` turns it into PostgreSQL DDL. This block is generated from the schema by Yeti during the site build:
 
 ```sql yeti:blog:postgres
 ```
 
-The `@email` attribute produced the `CHECK` alongside the column. Change `--dialect` and the same file targets MySQL, SQLite or SQL Server. A shared traversal in `@yeti-org/generator` walks the AST; each dialect supplies type mapping, identifier quoting, auto-increment syntax and templates. Output is deterministic: same schema and dialect, same SQL.
+The `@email` attribute produced the `CHECK` alongside the column. Change `--dialect` and the same file targets MySQL, SQLite or SQL Server, with each dialect handling its own types, quoting, enums and auto-increment syntax. When a dialect cannot represent something, the generator says so instead of emitting SQL that fails later. The output is deterministic: same schema and dialect, same SQL. Apply it with `psql`, your database client or the migration runner you choose; nothing from Yeti ships to production.
 
-The refusal matters as much as the output. Arrays and composite types are PostgreSQL-only; other generators reject them instead of emitting SQL that fails later. Regex validators such as `@email`, `@url`, `@uuid`, `@phone` and `@regex` become SQL `CHECK` constraints on PostgreSQL and MySQL but stay Zod-only on SQLite and SQL Server, which have no native regex operator. Unsupported index features are rejected or ignored according to the dialect. You find out at generation time, not in production. Apply the SQL with `psql`, your database client or the runner you already use; nothing from Yeti ships to production.
-
-## Types and validators from the same AST
-
-`yeti types` reads the same AST and emits TypeScript interfaces or Zod schemas:
-
-```bash
-yeti types schema.yeti -o types.ts
-yeti types schema.yeti --zod -o schemas.ts
-```
-
-For the blog schema, the TypeScript output is:
+`yeti types` reads the same AST and exports TypeScript interfaces:
 
 ```ts
 export type Role = "member" | "editor" | "admin";
@@ -176,7 +111,7 @@ export interface Posts {
 }
 ```
 
-And with `--zod`, the same fields become runtime validators:
+With `--zod`, the same attributes become runtime validators:
 
 ```ts
 import { z } from "zod";
@@ -192,37 +127,13 @@ export const Users = z.object({
 export type Users = z.infer<typeof Users>;
 ```
 
-Notice that the `@email` attribute came through in both places: a SQL `CHECK` on the users table and `.email()` on the Zod string. The rules hold across schemas:
+The `@email` attribute came through in both places: a SQL `CHECK` on the users table and `.email()` on the Zod string. Nullable fields are `T | null`, enums become unions or `z.enum(...)`, relationships are optional properties, and `json` is `unknown` because the database does not enforce a shape. These are row schemas, not API contracts: narrow them with `.pick()` and `.omit()`, and validate again at the network boundary.
 
-- Fields are nullable by default (`T | null`), unless `!`, `@not_null`, a primary key or membership in a composite primary key makes them required. Enums become string unions or `z.enum(...)`; aliases, composite types and views become named types, interfaces and read-only shapes.
-- Validation attributes become Zod chains and SQL `CHECK` constraints where the dialect can express them, and each accepts an optional message. Cross-field checks become `.superRefine()`. Transformations such as `@trim`, `@lower` and `@upper` stay application-only, because a `CHECK` cannot change a stored value.
-- `json` and `jsonb` map to `unknown` on purpose; the database does not enforce a shape, so the type does not pretend it does. `@map` keeps the logical name in TypeScript, multi-namespace type names are prefixed to avoid collisions, and doc comments and lifecycle attributes become JSDoc.
-- Relationship fields are optional properties, and Zod omits them by default because cycles need lazy schemas; `generateZod(ast, { relations: true })` emits `z.lazy(() => Users).optional()`.
+Everything else in the toolchain exists to keep that one file honest. Validation runs before SQL exists, with coded, located diagnostics that work the same in CI and the editor. `yeti pull` reads an existing database back into the same schema, so the file can be checked against what is actually deployed. `yeti diff` proposes migration SQL and refuses to guess renames or destructive changes; database limits become diagnostics instead of broken migrations. The language server, VS Code extension, Monaco tokens, diagram preview and plugin hooks all read the same parser and validator, so a schema cannot mean one thing in the editor and another in the build.
 
-The generated Zod schema describes a database row, not your API. Narrow it for each endpoint with `.pick()` and `.omit()`, and handle what JSON does to the types — a numeric or bigint column may arrive as a string — with transforms or a serializer. That is where the other two posts sit. [You Probably Don’t Need an ORM in 2026](/writing/you-probably-dont-need-an-orm-in-2026/) makes the runtime case for keeping SQL and generating Zod from PostgreSQL; [Let the Fetcher Validate](/writing/let-the-fetcher-validate/) puts that Zod at the network boundary. Yeti is the schema layer underneath both.
+The [playground](https://www.kojha.com.np/yeti/playground/) shows the whole loop in a browser tab. Load the Minimal, Blog, Shop, SaaS, Analytics, Indexes or Kitchen sink example, switch the output between SQL, AST, TS and Zod, and switch the dialect between PostgreSQL, MySQL, SQLite and SQL Server.
 
-## It would rather fail than guess
-
-A schema language earns its keep before SQL exists. `@yeti-org/validate` checks what the grammar cannot: duplicate names, missing foreign-key targets, invalid referential actions, empty enums, primary-key problems and relationship collisions. Unknown types are warnings so database-native types pass through. Findings carry a severity, a message and usually a code and location; `yeti validate` exits `3` on errors, warnings do not stop generation, and `yeti format --check` brings the same gate to formatting. The editor shows the same diagnostics because it runs the same validator.
-
-The database gets a vote. `yeti pull` reads an existing database's catalog for PostgreSQL, MySQL, SQLite or SQL Server into the same AST the parser produces, then renders a `.yeti` schema. Tables, columns, defaults, keys, indexes, foreign keys and comments come back where the engine exposes them. Not all of it survives: SQLite reports type affinity and has no namespaces, enums or comments to recover; MySQL inline enums come back with generated names; SQL Server check-constraint enums and computed columns are not reconstructed. Pull once, read the output, run `yeti validate`. It is a starting point, not an oracle.
-
-`yeti diff old.yeti new.yeti` compares two schemas and prints the SQL to move between them. It does not connect to a database or apply anything, and it supports PostgreSQL and SQLite today. The interesting part is what it refuses to guess. A missing table or column is a drop; a rename needs `@renamed_from('old_name')`. Destructive changes are refused unless you pass `--allow-destructive`. PostgreSQL enum removal or reordering stops with `DIFF.ENUM_VALUES_CHANGED`; SQLite changes that need a table rebuild stop with `DIFF.SQLITE_REBUILD_REQUIRED` instead of emitting SQL that fails on the server. The SQL is the deliverable; what happens next belongs to a migration tool.
-
-| Situation | A quiet tool would | What Yeti does |
-| --- | --- | --- |
-| A table or column disappears | drop and recreate, or guess a rename | emit a drop, or a rename when `@renamed_from` says so |
-| A change is destructive | emit the `DROP` | exit `3` and list what it refused until `--allow-destructive` |
-| Two relationships want the same property | add a suffix or overwrite | validation error asking for `as:` or `inverse:` |
-| A dialect lacks a feature | emit invalid SQL or skip silently | generator diagnostic or error |
-| PostgreSQL enum values are removed | emit a broken `ALTER TYPE` | `DIFF.ENUM_VALUES_CHANGED` |
-| SQLite cannot alter a column | emit SQL that fails at runtime | `DIFF.SQLITE_REBUILD_REQUIRED` |
-| An import is missing or cyclic | crash during a later step | `PROJECT.IMPORT_NOT_FOUND` / `PROJECT.IMPORT_CYCLE` |
-| The schema has errors | generate anyway | exit `3` with coded, located diagnostics |
-
-None of those refusals is friction for its own sake. Each marks a decision that belongs to the person who owns the schema. A tool that guesses well most of the time is harder to trust than one that tells you exactly what it could not know.
-
-## Migrations should be plain SQL
+## Migrations stay plain SQL
 
 A schema tool should produce SQL, not become the thing that runs it. Keeping migrations as plain SQL files, applied by a small dedicated tool, leaves the long-lived part of the system — the migration history — in a format every database tool and every new engineer can read. It also keeps the runner a choice rather than a commitment.
 
@@ -245,7 +156,7 @@ yeti diff schema.yeti next.yeti
 dbmate up
 ```
 
-For an initial schema, `yeti generate schema.yeti --dialect postgres` produces the DDL that goes in the first migration. The down section is yours to write; dbmate needs both markers, but only you know whether a change can be reversed safely. If it cannot, say so in the file instead of pretending a working rollback exists. And because dbmate can dump `schema.sql`, the resulting database schema can be reviewed in git beside the migration that changed it.
+For an initial schema, `yeti generate schema.yeti --dialect postgres` produces the DDL that goes in the first migration. The down section is yours to write; dbmate needs both markers, but only you know whether a change can be reversed safely. If it cannot, say so in the file instead of pretending a working rollback exists.
 
 Plain SQL has a limit. A direct `ALTER TABLE` is not always safe against a live database. Adding a column is fine. Changing a column's type or adding a constraint while old and new versions of the application are both running is a different problem.
 
@@ -261,21 +172,27 @@ Any `up` and `down` migrations it generates still have to be filled in by hand b
 
 So the split is deliberate. Yeti describes the target schema and produces the SQL to reach it. dbmate, Flyway, Liquibase or your existing runner applies straightforward migrations; pgroll handles changes that need more than one live schema version. The migration tool owns execution, history and risk; Yeti owns the schema and the diff.
 
-## The tooling around the file
+## It gives you syntax, not an architecture
 
-### Plugins are steps in the build
+The comparison is easiest to see next to the tools people already use. The useful question is not whose schema syntax is nicest; it is what each tool wants to own.
 
-Every project has a rule the schema language should not know about: an `org_id` column on every table, a naming convention, `GRANT` statements after the DDL. `@yeti-org/plugins` gives you three hooks: `transformAst`, `validate` and `generate`. They run in the order you pass them; each sees the previous plugin's AST or SQL. A custom rule returns the same diagnostic shape as the built-in validator (code, severity, message, location), so it gets the same exit code and report format. `generate`, `validate` and `types` all accept `--plugin`.
+| Tool | What the schema is for | What ships in your app | What it decides |
+| --- | --- | --- | --- |
+| **Prisma** | A schema that generates Prisma Client, with Prisma Migrate alongside | Prisma Client runtime | Schema syntax, client API, migration workflow |
+| **Drizzle** | TypeScript table definitions for its query builder and migration kit | `drizzle-orm` runtime | The schema is application code; query API |
+| **DBML** | Markup for documentation, diagrams and export | Nothing | A documentation model; the DDL workflow lives elsewhere |
+| **ZenStack** | A Prisma schema extended with access policies, auth and plugins | ZenStack and Prisma runtimes | The application access model |
+| **Yeti** | A schema source that compiles to SQL, types and validators | Nothing | The schema layer only |
 
-A plugin is a step in your build and a file to maintain. The documentation is direct that you should not use one for something the language supports; the right use is project-specific policy or extra SQL. Plugins run with full process access in the CLI, so they are trusted code.
+**Prisma** deserves credit for proving a schema file could be pleasant to read and edit. Yeti borrows that lesson; the difference is where the schema goes. Prisma's schema produces a client. That is a fine deal if you want Prisma Client, its query API and its migration workflow. If you write SQL through another helper, you end up with a schema for Prisma and a second path for the queries that matter. It is a coherent all-in choice, not a layer you lift out.
 
-### The editor runs on the same core
+**Drizzle** goes the other way: the schema is TypeScript, and its types come from TypeScript. Inside a TypeScript codebase committed to its query builder, that is a strong fit. It also makes the schema application code tied to that runtime; switching database means rewriting table definitions, and another language has no schema to read.
 
-A schema is edited far more often than it is generated. Yeti's VS Code extension, language server (`yeti lsp`, also packaged as `yeti-lsp`) and `@yeti-org/monaco` for browser editors use the same parser and validator as the CLI: diagnostics, completion for keywords, types, attributes, entities, enums and foreign-key targets, hover, go-to-definition, rename, document symbols, formatting and project-aware imports. The VS Code extension bundles the server and adds a diagram preview with pan, zoom, saved positions, colours, collapse and filtering, plus a **Generate SQL** command for the selected dialect. `@yeti-org/diagram` exposes the same UI through `mountDiagram({ container, postMessage })`.
+**DBML** is the closest in spirit. Clean, ORM-free markup with good diagram and documentation features, and it asks for no runtime. But it is documentation-first: no schema diff, no TypeScript or Zod generation and no schema-aware language server in the box, so the rest of the DDL workflow is assembled from other tools.
 
-The [playground](https://www.kojha.com.np/yeti/playground/) is the quickest way to see the idea. It runs the parser, validator and all four generators in the browser. Load Minimal, Blog, Shop, SaaS, Analytics, Indexes or Kitchen sink, switch the output between SQL, AST, TS and Zod, and switch the dialect between PostgreSQL, MySQL, SQLite and SQL Server. It shows inline diagnostics, formats, copies, downloads, and keeps the schema and dialect in a shareable link. It uses the same Monaco tokens and core packages as the extension, so a schema that validates cleanly in one validates cleanly in the other.
+**ZenStack** takes Prisma's schema and pushes further into the application: access policies, authentication, validation, plugins. If you want policy written in the schema, that is powerful. It is the opposite direction from Yeti, which keeps the schema a description of the database and leaves authorization to the application.
 
-That is a reliability property, not just convenience. The first signal for a schema error is the editor squiggle, not production; sharing the parser and validator between authoring and CI makes the earliest signal the accurate one.
+None of these are bad trades; each buys integration with scope. My objection is narrower: the ergonomics of a schema language should not require buying the rest of the architecture. Yeti borrows the syntax and returns plain SQL, TypeScript and Zod. You still choose the query layer, the migration runner and the framework. The [source comparison](https://github.com/kiranojhanp/yeti/blob/main/docs/comparison.md) goes deeper feature by feature.
 
 ## What changes in practice
 
@@ -350,20 +267,13 @@ No tool is reliable by being bigger than its scope. Yeti is a schema tool, and i
 
 What it does not do:
 
-- **It is not an ORM or a query layer.** There is no runtime, no generated client, no query builder and no identity map. You still write SQL or use whatever runtime you prefer: PgBuddy, postgres.js, your database driver.
-- **It is not a migration runner.** `yeti diff` writes SQL. Applying migrations, ordering them and tracking what ran belong to your runner: dbmate, Flyway, Liquibase, Atlas, pgroll or a small script.
-- **It does not enforce application rules.** Database `CHECK` constraints protect shape and some domain values. Authorization, ownership, business rules and access policies are not Yeti's job, and a schema cannot decide them.
-- **It is a build-time tool with a trust boundary.** Schemas, plugins and connection strings are trusted input. Plugins run in the CLI's process. Generated SQL should be reviewed before it runs, especially with `--allow-destructive`. Use a read-only database account for `yeti pull` when you can.
+- **It is not an ORM, a query layer or a migration runner.** There is no runtime, generated client, query builder or identity map. You write SQL or use whatever runtime you prefer, and dbmate, Flyway, Liquibase, Atlas, pgroll or another runner applies migrations and tracks history.
+- **It does not enforce application rules.** Database `CHECK` constraints protect shape and some domain values. Authorization, ownership, business rules and access policies stay in the application. Schemas, plugins and connection strings are trusted build-time input, so review generated SQL and use a read-only account for `yeti pull`.
+- **Diff is PostgreSQL and SQLite only.** MySQL and SQL Server can generate and introspect, but not diff yet. SQLite changes that need a table rebuild stop at `DIFF.SQLITE_REBUILD_REQUIRED`; PostgreSQL enum removals and reordering stop at `DIFF.ENUM_VALUES_CHANGED`.
+- **Introspection is not lossless.** SQLite normalizes types and has no namespaces, enums or comments to recover; MySQL inline enums get generated names; SQL Server does not reconstruct check-constraint enums, and computed columns are not expressions. Read a pulled schema before treating it as the source of truth.
+- **Some features are dialect-limited or still missing.** Arrays and composite types are PostgreSQL-only; regex validators are Zod-only on SQLite and SQL Server; native types are ignored on SQLite and not introspected yet. Lifecycle attributes are metadata, not automatic triggers. Typed JSON, access policies, computed fields, functions, foreign-key backing indexes, full partial composition and a selective module system are on the [roadmap](https://github.com/kiranojhanp/yeti/blob/main/docs/roadmap.md), and the syntax and APIs may change before 1.0.
 
-What is not there yet:
-
-- **Diff is PostgreSQL and SQLite only.** MySQL and SQL Server can generate and introspect, but `yeti diff` does not support them yet. SQLite diffing reports `DIFF.SQLITE_REBUILD_REQUIRED` for changes that need a table rebuild; writing that rebuild is your job. PostgreSQL enum removals and reordering report `DIFF.ENUM_VALUES_CHANGED` instead of running in place.
-- **Introspection is not lossless.** SQLite normalizes type names to affinity and has no namespaces, enums or comments to recover. MySQL's inline enums come back as generated enum names. SQL Server does not reconstruct check-constraint enums, and computed columns are not represented as expressions. Always read a pulled schema before treating it as the source of truth.
-- **Some features are dialect-limited.** Arrays and composite types are PostgreSQL-only; other generators reject them. Regex-based validators are Zod-only on SQLite and SQL Server. Native `@db.*` types are used on PostgreSQL, MySQL and SQL Server, ignored on SQLite, and fall back to the logical type when the dialect does not know them; pull emits logical types because native type introspection is not implemented yet.
-- **Lifecycle attributes are metadata.** `@updated_at`, `@on_update` and `@on_create` become JSDoc and notes; automatic update triggers and separate create/update input types do not exist yet. Generated values such as `uuid()` are documented as application-managed. `json` columns are `unknown`.
-- **The language is still growing.** Typed JSON, access policies and PostgreSQL RLS, computed fields, procedures and functions, foreign-key backing indexes, full partial composition and a selective module system are on the [roadmap](https://github.com/kiranojhanp/yeti/blob/main/docs/roadmap.md), not in the language today. Imports are whole-file; partials carry fields only. The syntax and APIs may change before 1.0.
-
-And one limit that is not a roadmap gap: a generated row schema is not your API contract. It says what the database row looks like, not what an endpoint should accept or return. Narrow it with `.pick()` and `.omit()`, add the transforms that match the wire format, and enforce the result at the boundary. [Let the Fetcher Validate](/writing/let-the-fetcher-validate/) is the full argument for that half.
+One limit is not a roadmap gap: a generated row schema is not an API contract. Narrow it with `.pick()` and `.omit()`, add the transforms that match the wire format, and enforce it at the boundary. [Let the Fetcher Validate](/writing/let-the-fetcher-validate/) is the full argument for that half.
 
 ## What it comes down to
 
