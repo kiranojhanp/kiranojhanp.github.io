@@ -1,6 +1,6 @@
 ---
 title: "Stop Letting Your ORM Own the Schema"
-date: 2026-12-18
+date: 2026-11-01
 draft: false
 summary: "Schema tools got the syntax right and then attached a runtime. Prisma, Drizzle, DBML and ZenStack each build a world around the schema; Yeti borrows the ergonomics and exports plain SQL, TypeScript and Zod instead. Write once, export everywhere: a file you own, not a framework that owns your application."
 ---
