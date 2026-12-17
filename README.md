@@ -55,6 +55,8 @@ Body in Markdown.
 
 `title`, `date` and `summary` are required. Set `draft: true` to keep a post out of the build.
 
+Posts are listed on the home page. Like Selected work, the list shows three rows until the more button reveals the rest. The old `/writing/` route redirects to `/#writing` for existing links.
+
 ### Markdown
 
 CommonMark plus the GFM pieces worth having:

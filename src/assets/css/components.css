@@ -230,8 +230,9 @@ main {
   transition: color 150ms var(--ease-out);
 }
 
-/* Selected work starts at three rows; JS adds this class. */
-[data-work-list].is-collapsed > li:nth-child(n + 4) {
+/* Selected work and Writing start at three rows; JS adds this class. */
+[data-work-list].is-collapsed > li:nth-child(n + 4),
+[data-writing-list].is-collapsed > li:nth-child(n + 4) {
   display: none;
 }
 

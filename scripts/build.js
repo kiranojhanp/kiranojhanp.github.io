@@ -29,7 +29,7 @@ async function build() {
   written.push(
     write(
       path.join(output, 'index.html'),
-      page('home', { work, latestPosts: published.slice(0, 3), currentSection: 'home' }, {
+      page('home', { work, posts: published, currentSection: 'home' }, {
         title: `${site.name} | AI developer`,
         description: site.description,
         canonical: `${site.url}/`,
@@ -39,15 +39,26 @@ async function build() {
   );
 
   if (hasPosts) {
+    // Keep the old writing index URL working without keeping a second post list.
     written.push(
       write(
-        path.join(output, 'writing/index.html'),
-        page('writing', { posts: published, currentSection: 'writing' }, {
-          title: `Writing | ${site.name}`,
-          description: `Notes on software, tools and craft by ${site.name}.`,
-          canonical: `${site.url}/writing/`,
-          ogType: 'website',
-        }),
+        path.join(output, 'writing', 'index.html'),
+        `<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=/#writing">
+    <link rel="canonical" href="${site.url}/#writing">
+    <title>Writing | ${site.name}</title>
+    <script>location.replace("/#writing");</script>
+  </head>
+  <body>
+    <p>Writing has moved to <a href="/#writing">the home page</a>.</p>
+  </body>
+</html>
+`,
       ),
     );
   }

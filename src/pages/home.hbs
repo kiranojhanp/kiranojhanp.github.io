@@ -18,14 +18,14 @@
 </section>
 {{/if}}
 
-{{#if latestPosts.length}}
-<section class="block" aria-labelledby="writing-heading">
+{{#if posts.length}}
+<section class="block" id="writing" aria-labelledby="writing-heading">
   <h2 class="label" id="writing-heading">Writing</h2>
-  <ul class="rows">
-    {{#each latestPosts}}
+  <ul class="rows" id="writing-list" data-writing-list>
+    {{#each posts}}
     {{> post-item}}
     {{/each}}
   </ul>
-  <p class="more"><a href="/writing/">All writing</a></p>
+  <p class="more"><button type="button" data-writing-toggle aria-controls="writing-list" aria-expanded="false" hidden>Show more</button></p>
 </section>
 {{/if}}
