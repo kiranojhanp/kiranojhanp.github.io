@@ -13,6 +13,16 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Posts use the table of contents minimap instead of the native scrollbar. */
+html:has(.toc) {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+}
+
+html:has(.toc)::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   display: flex;
   flex-direction: column;

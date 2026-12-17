@@ -64,7 +64,7 @@ yeti pull --dialect postgres --url "$DATABASE_URL" --schema public -o schema.yet
 yeti types schema.yeti --zod -o schemas.ts
 ```
 
-Given the same database and generator configuration, the generated schema is deterministic: same columns, types, nullability and enums. A migration changes PostgreSQL, you regenerate, and a diff shows exactly what changed. I wrote the longer argument for this database-as-source-of-truth workflow in [Why I built PgBuddy](/writing/why-i-built-pgbuddy/); the same generated schemas that validate PgBuddy writes work as the contract shared between your server and your fetcher.
+Given the same database and generator configuration, the generated schema is deterministic: same columns, types, nullability and enums. A migration changes PostgreSQL, you regenerate, and a diff shows exactly what changed. I wrote the longer argument for this database-as-source-of-truth workflow in [You Probably Don’t Need an ORM in 2026](/writing/you-probably-dont-need-an-orm-in-2026/); the same generated schemas that validate PgBuddy writes work as the contract shared between your server and your fetcher.
 
 Generated row schemas are the starting point, not the whole API contract. A table has columns the client should never receive (`password_hash`, internal flags) and columns it should not be allowed to set (`role`, `created_at`). Narrow the generated object into the schemas each endpoint actually accepts and returns:
 
@@ -273,4 +273,4 @@ Prapti is the fetch half of that idea in a small package: same fetch, one `valid
 npm install prapti zod
 ```
 
-The [prapti README](https://github.com/kiranojhanp/prapti#readme) has the full API, the [source](https://github.com/kiranojhanp/prapti) is on GitHub, and [Why I built PgBuddy](/writing/why-i-built-pgbuddy/) explains the generated-schema workflow in more depth. When the schema changes, regenerate; when the boundary rejects a value, fix the side that broke the contract. That is the whole discipline.
+The [prapti README](https://github.com/kiranojhanp/prapti#readme) has the full API, the [source](https://github.com/kiranojhanp/prapti) is on GitHub, and [You Probably Don’t Need an ORM in 2026](/writing/you-probably-dont-need-an-orm-in-2026/) explains the generated-schema workflow in more depth. When the schema changes, regenerate; when the boundary rejects a value, fix the side that broke the contract. That is the whole discipline.

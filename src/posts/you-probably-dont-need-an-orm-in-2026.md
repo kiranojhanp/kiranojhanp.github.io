@@ -1,5 +1,5 @@
 ---
-title: "Why I built PgBuddy"
+title: "You Probably Don’t Need an ORM in 2026"
 date: 2026-06-15
 draft: false
 summary: "Writing SQL is cheaper now, but validation, types and the same repetitive query assembly still cost time. I built PgBuddy as a validation-first helper over postgres.js for the common majority of queries, with schemas generated deterministically from PostgreSQL by Kanel or Yeti and raw SQL as the deliberate stopping point. Here is how it works, how it compares, and when not to use it."
@@ -9,7 +9,7 @@ SQL is over fifty years old, and it is still the language every PostgreSQL query
 
 In 2019, Gajus Kuizinas published [Stop using Knex.js](https://gajus.medium.com/stop-using-knex-js-and-earn-30-bf410349856c), an argument that the vocabulary rarely earns its place. SQL is a standard language built for working with relational data. Developers and DBAs already know it; a query builder is one more thing to learn, and its errors are usually described in its own terms instead of the database's. Most queries are static, the argument goes, so translating them adds a step with no return. A builder makes sense for queries that are genuinely assembled at runtime. Even there, tagged template SQL can bind values safely and make composition explicit. He had written [Slonik](https://github.com/gajus/slonik) around that idea.
 
-I read the article and agreed with most of it. At the time I was a fullstack developer at dzangolab, my previous company (now rebranded to Prefabs Tech). We started using Slonik across our projects. It kept the SQL visible in the code and made safe parameter binding the ordinary path. For a long time it was the database layer I wanted to work in.
+I read the article and agreed with most of it. At the time I was a Software Engineer at dzangolab, my previous company (now rebranded to Prefabs Tech). We started using Slonik across our projects. It kept the SQL visible in the code and made safe parameter binding the ordinary path. For a long time it was the database layer I wanted to work in.
 
 Then the boilerplate came back. Not because Slonik failed, but because a client and a query layer are different jobs. Dynamic filters, sorting, pagination and counts still had to be assembled for every endpoint. That query-builder layer was especially my responsibility, and I ended up writing our own builder for it. Later, after I left dzangolab, I tried postgres.js and found it much nicer to work with than I expected. That left one problem: the query builders available for it were generic systems that used postgres.js mostly as a driver, not as the style of the library. I wanted something smaller, built on the tag I was already using.
 

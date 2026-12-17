@@ -8,6 +8,12 @@ import { copyTree, readText, write } from './lib/files.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, '_site');
 
+// Renamed posts keep their old URLs working.
+const POST_REDIRECTS = {
+  'why-i-built-pgbuddy': 'you-probably-dont-need-an-orm-in-2026',
+  'why-i-built-signalry': 'signals-are-all-you-need',
+};
+
 async function build() {
   const { site, work, posts } = loadContent(root);
   const renderBody = await createMarkdown();
@@ -34,7 +40,7 @@ async function build() {
     write(
       path.join(output, 'index.html'),
       page('home', { work, posts: published, currentSection: 'home' }, {
-        title: `${site.name} | AI developer`,
+        title: `${site.name} | ${site.role}`,
         description: site.description,
         canonical: `${site.url}/`,
         ogType: 'website',
@@ -77,6 +83,34 @@ async function build() {
           canonical: `${site.url}/writing/${post.slug}/`,
           ogType: 'article',
         }),
+      ),
+    );
+  }
+
+  for (const [from, to] of Object.entries(POST_REDIRECTS)) {
+    if (!published.some((post) => post.slug === to)) {
+      throw new BuildError(`redirect target "${to}" is missing for "${from}"`);
+    }
+    const target = `/writing/${to}/`;
+    written.push(
+      write(
+        path.join(output, 'writing', from, 'index.html'),
+        `<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=${target}">
+    <link rel="canonical" href="${site.url}${target}">
+    <title>Redirecting | ${site.name}</title>
+    <script>location.replace(${JSON.stringify(target)} + location.hash);</script>
+  </head>
+  <body>
+    <p>This post has moved to <a href="${target}">${target}</a>.</p>
+  </body>
+</html>
+`,
       ),
     );
   }

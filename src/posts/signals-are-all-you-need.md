@@ -1,5 +1,5 @@
 ---
-title: "Why I built Signalry"
+title: "Signals Are All You Need"
 date: 2026-03-12
 draft: false
 summary: "React Compiler made React's re-renders cheaper, but it didn't make subscriptions narrower. I built Signalry to bring signals, a store, and React hooks onto one runtime with no build step. Here is how it works, how it compares, and when not to use it."
