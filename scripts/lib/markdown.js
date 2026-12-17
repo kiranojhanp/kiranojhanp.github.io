@@ -54,6 +54,15 @@ function resolveLang(highlighter, lang) {
   return highlighter.getLoadedLanguages().includes(name) ? name : null;
 }
 
+function inlineText(token) {
+  let text = '';
+  for (const child of token.children ?? []) {
+    if (child.type === 'text' || child.type === 'code_inline') text += child.content;
+    else if (child.type === 'softbreak' || child.type === 'hardbreak') text += ' ';
+  }
+  return text.trim();
+}
+
 export async function createMarkdown() {
   const highlighter = await createHighlighter({
     themes: Object.values(THEMES),
@@ -92,11 +101,28 @@ export async function createMarkdown() {
     tabIndex: false,
   });
 
+  // Collect h2/h3 headings for the table of contents. Registered after the
+  // anchor plugin so every heading already has its id.
+  md.core.ruler.push('collect-toc', (state) => {
+    const headings = [];
+    for (let i = 0; i < state.tokens.length; i++) {
+      const token = state.tokens[i];
+      if (token.type !== 'heading_open') continue;
+      const level = Number(token.tag.slice(1));
+      if (level !== 2 && level !== 3) continue;
+      const id = token.attrGet('id');
+      const inline = state.tokens[i + 1];
+      if (!id || !inline) continue;
+      headings.push({ level, id, text: inlineText(inline) });
+    }
+    state.env.headings = headings;
+  });
+
   // Tables scroll on their own instead of widening the page, which needs a wrapper
   // element that markdown-it does not emit.
   const token = (tokens, index, options, _env, self) => self.renderToken(tokens, index, options);
   md.renderer.rules.table_open = (...args) => `<div class="table-scroll">\n${token(...args)}`;
   md.renderer.rules.table_close = (...args) => `${token(...args)}\n</div>`;
 
-  return (markdown) => md.render(markdown);
+  return (markdown, env = {}) => md.render(markdown, env);
 }

@@ -3,6 +3,38 @@
     <h1 class="page-title">{{post.title}}</h1>
     <p class="post-meta"><time datetime="{{post.date}}">{{formatDate post.date}}</time><span aria-hidden="true"> · </span><span>{{post.readingTime}} min read</span></p>
   </header>
+  {{#if post.headings.length}}
+  <nav class="toc-inline" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <ol class="toc-inline-list">
+        {{#each post.headings}}
+        <li class="toc-inline-item toc-inline-item--depth-{{level}}">
+          <a href="#{{id}}" data-toc-link>{{text}}</a>
+        </li>
+        {{/each}}
+      </ol>
+    </details>
+  </nav>
+  <nav class="toc" aria-label="On this page" data-toc>
+    <button class="toc-trigger" type="button" aria-expanded="false" aria-controls="toc-panel" aria-label="Table of contents" title="Contents" data-toc-trigger>
+      <span class="toc-bars" aria-hidden="true">
+        {{#each post.headings}}
+        <span class="toc-bar" data-toc-bar></span>
+        {{/each}}
+      </span>
+    </button>
+    <div class="toc-panel" id="toc-panel" data-toc-panel>
+      <ol class="toc-list">
+        {{#each post.headings}}
+        <li class="toc-item toc-item--depth-{{level}}">
+          <a class="toc-link" href="#{{id}}" title="{{text}}" data-toc-link>{{text}}</a>
+        </li>
+        {{/each}}
+      </ol>
+    </div>
+  </nav>
+  {{/if}}
   <div class="prose">
 {{{post.html}}}
   </div>

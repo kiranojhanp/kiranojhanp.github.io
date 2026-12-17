@@ -14,7 +14,11 @@ async function build() {
   const render = createTemplates(root);
 
   const themeInit = readText(path.join(root, 'src/assets/js/theme-init.js'));
-  const published = posts.map((post) => ({ ...post, html: renderBody(post.body) }));
+  const published = posts.map((post) => {
+    const env = {};
+    const html = renderBody(post.body, env);
+    return { ...post, html, headings: env.headings ?? [] };
+  });
   const written = [];
 
   // A section with nothing in it should not appear in the navigation, and its
