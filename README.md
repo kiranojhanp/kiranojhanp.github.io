@@ -65,8 +65,8 @@ CommonMark plus the GFM pieces worth having:
 - strikethrough, bare-URL autolinks, nested lists, raw HTML
 - task lists (`- [ ]` / `- [x]`), rendered as disabled checkboxes
 - footnotes (`[^1]` with the definition below), with back-references
-- fenced code highlighted at build time in 29 languages; anything else falls
-  back to plain escaped text
+- fenced code highlighted at build time in 30 languages, including a local Yeti
+  grammar; anything else falls back to plain escaped text
 - heading ids on every `h2` and `h3`, so headings are linkable
 
 A `#` heading inside the body is demoted to `h2`, because the post title is the page's
@@ -76,6 +76,45 @@ Not enabled, by choice: `==mark==`, subscript, superscript, definition lists, em
 shortcodes and math. Each is a plugin away in `scripts/lib/markdown.js`; they are off
 because they reinterpret ordinary prose characters (`^`, `~`) and math needs a
 stylesheet plus webfonts on an otherwise font-free page.
+
+### Generated SQL from Yeti
+
+Name a Yeti schema fence and leave an empty SQL fence for the build to fill:
+
+````md
+```yeti blog
+namespace app:
+  ...
+```
+
+```sql yeti:blog:postgres
+```
+````
+
+The build parses the `blog` schema with `@yeti-org/parse`, validates it with
+`@yeti-org/validate`, and fills the block with the chosen generator (`postgres`,
+`mysql`, `sqlite` or `mssql`). Keep the generated SQL block empty in source;
+`scripts/lib/yeti.js` overwrites it on every build and fails if the schema is
+invalid.
+
+### Accordions
+
+For FAQ-style sections, wrap Markdown items in an accordion:
+
+````md
+::::accordion exclusive
+:::item Question?
+Answer in Markdown.
+:::
+::::
+````
+
+This renders `<site-accordion>` (the reusable web component in
+`src/assets/js/accordion.js`) around native `<details>` elements. Without
+JavaScript the items still open natively; with it, panels animate, `exclusive`
+keeps one item open at a time, and keyboard behavior stays native. Add
+`accordion.js` and the accordion styles from `components.css` to any other page
+that needs it.
 
 ## Deploying
 

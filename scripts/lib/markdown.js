@@ -4,6 +4,8 @@ import anchor from 'markdown-it-anchor';
 import footnote from 'markdown-it-footnote';
 import taskLists from 'markdown-it-task-lists';
 import { createHighlighter } from 'shiki';
+import { accordionPlugin } from './accordion.js';
+import { hydrateYetiCodeBlocks } from './yeti.js';
 
 const THEMES = { light: 'github-light', dark: 'github-dark' };
 
@@ -90,7 +92,8 @@ export async function createMarkdown() {
     },
   })
     .use(taskLists, { enabled: false, label: false })
-    .use(footnote);
+    .use(footnote)
+    .use(accordionPlugin);
 
   // The post page supplies the h1, so a body-level h1 is demoted rather than
   // giving the page two of them. Registered before the anchor plugin so the
@@ -130,5 +133,5 @@ export async function createMarkdown() {
   md.renderer.rules.table_open = (...args) => `<div class="table-scroll">\n${token(...args)}`;
   md.renderer.rules.table_close = (...args) => `${token(...args)}\n</div>`;
 
-  return (markdown, env = {}) => md.render(markdown, env);
+  return (markdown, env = {}) => md.render(hydrateYetiCodeBlocks(markdown), env);
 }
