@@ -8,8 +8,9 @@ Personal site. Built with [Hugo](https://gohugo.io/) and deployed to GitHub Page
 | --- | --- |
 | Content | `content/writing/*.md`, `data/*.json` |
 | Templates | `layouts/` |
-| Styles | `static/assets/css/` |
-| Behaviour | `static/assets/js/` |
+| Styles | `assets/css/` |
+| Behaviour | `assets/js/` |
+| Static assets | `static/` |
 | Build | `hugo.yaml` |
 
 ## Local development
@@ -23,6 +24,18 @@ hugo --cleanDestinationDir   # writes _site/
 ```
 
 `_site/` is generated and ignored. Nothing in it is committed.
+
+## Assets
+
+CSS and JavaScript live in `assets/`. Hugo Pipes bundles `tokens.css`, `base.css` and
+`components.css` into one minified, fingerprinted stylesheet, and minifies and
+fingerprints each script. Page-specific files load only where needed:
+
+- `explainers.css` and `explainers.js`: posts with `explainers: true` in front matter
+- `chroma.css`: pages containing fenced code blocks
+- `accordion.js`: pages using the `accordion` shortcode
+- `work-toggle.js`: the home page
+- `toc.js`: posts
 
 ## Adding a project
 
@@ -70,7 +83,7 @@ Hugo uses Goldmark (CommonMark plus the GFM pieces worth having):
 
 Not enabled, by choice: definition lists, `==mark==`, subscript, superscript and math.
 Goldmark extras are configured in `hugo.yaml`; highlighting styles live in
-`static/assets/css/chroma.css`. Regenerate that file with:
+`assets/css/chroma.css`. Regenerate that file with:
 
 ```bash
 hugo gen chromastyles --style=github --mode=light
@@ -110,7 +123,7 @@ Answer in Markdown.
 ```
 
 This renders `<site-accordion>` (the reusable web component in
-`static/assets/js/accordion.js`) around native `<details>` elements. Without
+`assets/js/accordion.js`) around native `<details>` elements. Without
 JavaScript the items still open natively; with it, panels animate, `exclusive` keeps
 one item open at a time, and keyboard behavior stays native. Add `accordion.js` and
 the accordion styles from `components.css` to any other page that needs it.

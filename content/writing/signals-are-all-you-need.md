@@ -3,6 +3,7 @@ title: "Signals Are All You Need"
 date: 2026-03-12
 draft: false
 summary: "React Compiler made re-renders cheaper, not subscriptions narrower. Signalry adds signals and a store to React with no build step."
+explainers: true
 aliases:
   - /writing/why-i-built-signalry/
 ---

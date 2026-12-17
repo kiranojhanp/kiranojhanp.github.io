@@ -1,3 +1,9 @@
+{{- $isPage := .IsPage -}}
+{{- $expr := .Params.explainers | default false -}}
+{{- $hasExplainers := and $isPage $expr -}}
+{{- $hasAccordion := and $isPage (.HasShortcode "accordion") -}}
+{{- $hasCode := and $isPage (or (strings.Contains .RawContent "```") (strings.Contains .RawContent "~~~")) -}}
+{{- $site := hugo.Data.site -}}
 <!doctype html>
 <html lang="en-AU">
 <head>
@@ -6,12 +12,11 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
-  {{ $site := hugo.Data.site }}
   {{ $title := printf "%s | %s" $site.name $site.role }}
   {{ $description := $site.description }}
   {{ $canonical := printf "%s/" $site.url }}
   {{ $ogType := "website" }}
-  {{ if .IsPage }}
+  {{ if $isPage }}
     {{ $title = printf "%s | %s" .Title $site.name }}
     {{ $description = .RawSummary }}
     {{ $canonical = printf "%s%s" $site.url .RelPermalink }}
@@ -28,12 +33,23 @@
   <meta property="og:locale" content="en_AU">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
-  <link rel="stylesheet" href="/assets/css/explainers.css">
-  <link rel="stylesheet" href="/assets/css/chroma.css">
-  <script>{{ readFile "static/assets/js/theme-init.js" | safeJS }}</script>
+  {{ $siteCss := slice
+    (resources.Get "css/tokens.css")
+    (resources.Get "css/base.css")
+    (resources.Get "css/components.css")
+    | resources.Concat "css/site.css" | minify | fingerprint
+  }}
+  <link rel="stylesheet" href="{{ $siteCss.RelPermalink }}">
+  {{ if $hasExplainers }}
+    {{ $explainerCss := resources.Get "css/explainers.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $explainerCss.RelPermalink }}">
+  {{ end }}
+  {{ if $hasCode }}
+    {{ $chromaCss := resources.Get "css/chroma.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $chromaCss.RelPermalink }}">
+  {{ end }}
+  {{ $themeInit := resources.Get "js/theme-init.js" | minify }}
+  <script>{{ $themeInit.Content | safeJS }}</script>
   <noscript><style>.theme-toggle { display: none; }</style></noscript>
 </head>
 <body>
@@ -45,11 +61,25 @@
 {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
-  <script src="/assets/js/theme-toggle.js" defer></script>
-  <script src="/assets/js/work-toggle.js" defer></script>
-  <script src="/assets/js/toc.js" defer></script>
-  <script src="/assets/js/starfield.js" defer></script>
-  <script src="/assets/js/accordion.js" defer></script>
-  <script src="/assets/js/explainers.js" type="module"></script>
+  {{ $themeToggle := resources.Get "js/theme-toggle.js" | minify | fingerprint }}
+  <script src="{{ $themeToggle.RelPermalink }}" defer></script>
+  {{ if .IsHome }}
+    {{ $workToggle := resources.Get "js/work-toggle.js" | minify | fingerprint }}
+    <script src="{{ $workToggle.RelPermalink }}" defer></script>
+  {{ end }}
+  {{ if $isPage }}
+    {{ $toc := resources.Get "js/toc.js" | minify | fingerprint }}
+    <script src="{{ $toc.RelPermalink }}" defer></script>
+  {{ end }}
+  {{ $starfield := resources.Get "js/starfield.js" | minify | fingerprint }}
+  <script src="{{ $starfield.RelPermalink }}" defer></script>
+  {{ if $hasAccordion }}
+    {{ $accordion := resources.Get "js/accordion.js" | minify | fingerprint }}
+    <script src="{{ $accordion.RelPermalink }}" defer></script>
+  {{ end }}
+  {{ if $hasExplainers }}
+    {{ $explainers := resources.Get "js/explainers.js" | minify | fingerprint }}
+    <script src="{{ $explainers.RelPermalink }}" type="module"></script>
+  {{ end }}
 </body>
 </html>
