@@ -2,7 +2,7 @@
 title: "Let the Schema Be the Source"
 date: 2026-12-18
 draft: false
-summary: "Every application has a database schema, and most codebases keep several copies of it: migrations, ORM models, TypeScript types, validators. Yeti's philosophy is write once, export everywhere: one .yeti file exports SQL for four databases, plain-SQL migrations, TypeScript types and Zod schemas, without owning your runtime or architecture. Here is how it works, how it fits tools like dbmate and pgroll, and where it stops."
+summary: "Every application has a database schema, and most codebases keep several copies of it: migrations, ORM models, TypeScript types, validators. Yeti's philosophy is write once, export everywhere: one .yeti file exports SQL for four databases, plain-SQL migrations, TypeScript types and Zod schemas, without owning your runtime or architecture. Here is how it works, how it fits migration tools like dbmate, Flyway, Liquibase and pgroll, and where it stops."
 ---
 
 Every application has a database schema. In most codebases it exists in at least four places: the SQL the database actually runs, the migrations that got it there, the ORM models or schema files checked into the repository, and the TypeScript interfaces and runtime validators the application imports. None of those is wrong on its own. They are copies, and copies drift.
@@ -241,12 +241,17 @@ For an initial schema, `yeti generate schema.yeti --dialect postgres` produces t
 
 Plain SQL has a limit. A direct `ALTER TABLE` is not always safe against a live database. Adding a column is fine. Changing a column's type or adding a constraint while old and new versions of the application are both running is a different problem.
 
-[pgroll](https://github.com/xataio/pgroll), from Xata, is built for that problem on PostgreSQL. It performs expand/contract migrations: old and new schema versions live side by side through views, both sets of clients keep working while data is backfilled, and the change can be completed once old clients drain or rolled back before then. Its migration files are YAML or JSON operations such as `create_table`, `add_column`, `alter_column` and `create_index`, not plain `.sql` files. There are two ways to combine it with Yeti:
+If your team already uses a migration tool, keep it. [Flyway](https://github.com/flyway/flyway) runs versioned SQL migrations and tracks applied changes. [Liquibase](https://github.com/liquibase/liquibase) manages schema changes as changesets, including SQL changesets. Both can apply SQL that `yeti diff` produces. The rules from dbmate carry over: the statements stay SQL and the runner owns history.
 
-- `pgroll convert migrations/002_add_summary.sql` reads a plain SQL migration file and writes a pgroll migration. Any `up` and `down` migrations it generates must be filled in by hand because pgroll cannot infer them.
-- For a raw-SQL escape hatch, pgroll has a `sql` operation with `up` and `down`. Its documentation warns that raw SQL cannot give you pgroll's zero-downtime guarantees; use the typed operations when those guarantees matter.
+[pgroll](https://github.com/xataio/pgroll), from Xata, is built for the live-database problem on PostgreSQL. It performs expand/contract migrations: old and new schema versions live side by side through views, both sets of clients keep working while data is backfilled, and the change can be completed once old clients drain or rolled back before then. pgroll's migration files are YAML (or JSON) rather than SQL, describing operations such as `create_table`, `add_column`, `alter_column` and `create_index`. That is not a dead end for plain SQL: [`pgroll convert`](https://pgroll.com/docs/latest/cli/convert) reads a SQL migration file and writes a pgroll-friendly YAML migration (or JSON with `--json`):
 
-So the split is deliberate. Yeti describes the target schema and produces the SQL to reach it. dbmate or your existing runner applies straightforward migrations; pgroll handles changes that need more than one live schema version. The migration tool owns execution, history and risk; Yeti owns the schema and the diff. Neither one decides how your application is built.
+```bash
+pgroll convert migrations/002_add_summary.sql
+```
+
+Any `up` and `down` migrations it generates still have to be filled in by hand because pgroll cannot infer them. For a raw-SQL escape hatch inside a pgroll migration, pgroll also has a `sql` operation with `up` and `down`; its documentation warns that raw SQL cannot give you pgroll's zero-downtime guarantees, so use the typed operations when those guarantees matter.
+
+So the split is deliberate. Yeti describes the target schema and produces the SQL to reach it. dbmate, Flyway, Liquibase or your existing runner applies straightforward migrations; pgroll handles changes that need more than one live schema version. The migration tool owns execution, history and risk; Yeti owns the schema and the diff. Neither one decides how your application is built.
 
 ## Types and validators from the same source
 
@@ -476,7 +481,7 @@ That is what I mean when I say Yeti does not hold you hostage for the sake of de
 
 **“Why not just write SQL by hand?”** For three tables and a stable schema, do. For anything larger, the repetition is in keys, constraints, enums, indexes and dialect differences, and the error is in the hand-typed copy. Yeti still lets you put raw SQL where it belongs: `@check`, `view` bodies with `sql('...')`, expression and partial indexes, and plugin generate hooks. The generated SQL is ordinary DDL you can read in review.
 
-**“Do I still need dbmate or pgroll?”** Yes. Yeti generates the schema and the SQL; dbmate, Flyway, Atlas, pgroll or another runner applies it and records what happened. `yeti diff` deliberately does not connect to a database, apply SQL or maintain a history table.
+**“Do I still need dbmate or pgroll?”** Yes. Yeti generates the schema and the SQL; dbmate, Flyway, Liquibase, pgroll or another runner applies it and records what happened. `yeti diff` deliberately does not connect to a database, apply SQL or maintain a history table.
 
 **“I use MySQL or SQL Server.”** Generate, pull, types, Zod, formatting, validation and the editor work for both. Diff does not yet. If your workflow depends on generated migrations on those dialects, wait or pair Yeti with a migration tool; for schema authoring and typing, it is usable today.
 
