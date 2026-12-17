@@ -12,6 +12,7 @@ const output = path.join(root, '_site');
 const POST_REDIRECTS = {
   'why-i-built-pgbuddy': 'you-probably-dont-need-an-orm-in-2026',
   'why-i-built-signalry': 'signals-are-all-you-need',
+  'let-the-schema-be-the-source': 'stop-letting-your-orm-own-the-schema',
 };
 
 async function build() {
