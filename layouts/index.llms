@@ -1,0 +1,35 @@
+{{- $site := hugo.Data.site -}}
+# {{ $site.name }}
+
+> {{ $site.description }}
+
+{{ with $site.intro }}{{ range . }}{{ . }}
+
+{{ end }}{{ end }}
+{{- $work := hugo.Data.work -}}
+{{- if $work }}
+## Selected Work
+{{- range $work }}
+- [{{ .name }}]({{ .url }}): {{ .description }}
+{{- end }}
+{{ end }}
+
+{{- $pages := sort (where site.RegularPages "Section" "writing") "Date" "desc" }}
+{{- if $pages }}
+## Writing
+{{- range $pages }}
+{{- $mdUrl := .Permalink }}
+{{- with .OutputFormats.Get "MARKDOWN" }}{{ $mdUrl = .Permalink }}{{ end }}
+- [{{ .Title }}]({{ $mdUrl }}): {{ .RawSummary }}
+{{- end }}
+{{- end }}
+
+## Feeds
+- [RSS]({{ $site.url }}/feed.xml)
+- [Sitemap]({{ $site.url }}/sitemap.xml)
+- [OG Image]({{ $site.url }}/og-card.png)
+
+## Contact
+- Email: {{ $site.email }}
+- GitHub: {{ $site.github }}
+- Location: {{ $site.location }}

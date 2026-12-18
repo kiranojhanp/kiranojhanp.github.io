@@ -9,9 +9,9 @@ disableKinds:
   - term
 
 outputs:
-  home: [HTML, RSS]
+  home: [HTML, RSS, LLMS]
   section: [HTML]
-  page: [HTML]
+  page: [HTML, MARKDOWN]
 
 outputFormats:
   RSS:
@@ -20,6 +20,16 @@ outputFormats:
     isPlainText: false
     isHTML: false
     noUgly: true
+  LLMS:
+    baseName: llms
+    mediaType: text/plain
+    isPlainText: true
+    notAlternative: true
+  MARKDOWN:
+    baseName: index
+    mediaType: text/markdown
+    isPlainText: true
+    notAlternative: true
 
 markup:
   goldmark:
