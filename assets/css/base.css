@@ -13,13 +13,15 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Posts use the table of contents minimap instead of the native scrollbar. */
-html:has(.toc) {
+/* Posts use the table of contents minimap and the home page hides its scrollbar. */
+html:has(.toc),
+html.home {
   scrollbar-width: none;
   scrollbar-gutter: auto;
 }
 
-html:has(.toc)::-webkit-scrollbar {
+html:has(.toc)::-webkit-scrollbar,
+html.home::-webkit-scrollbar {
   display: none;
 }
 

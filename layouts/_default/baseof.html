@@ -5,7 +5,7 @@
 {{- $hasCode := and $isPage (or (strings.Contains .RawContent "```") (strings.Contains .RawContent "~~~")) -}}
 {{- $site := hugo.Data.site -}}
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU"{{ if .IsHome }} class="home"{{ end }}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

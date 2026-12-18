@@ -1002,6 +1002,15 @@ site-accordion .accordion-item {
     gap: 0.15rem 1rem;
   }
 
+  .row--post {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .row--post .row-meta {
+    order: -1;
+  }
+
   .row-meta {
     font-size: 0.75rem;
   }
