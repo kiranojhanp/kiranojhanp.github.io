@@ -1,0 +1,66 @@
+{{- $code := . -}}
+{{- if $code -}}
+  {{- $token := "" -}}
+  {{- $class := "" -}}
+
+  {{- $m := findRE `^[ \t\r\n]+` $code 1 -}}
+  {{- if $m -}}
+    {{- $token = index $m 0 -}}
+  {{- end -}}
+
+  {{- if not $token -}}
+    {{- $m = findRE `^(?:///|#)[^\n]*` $code 1 -}}
+    {{- if $m -}}
+      {{- $token = index $m 0 -}}
+      {{- $class = "c1" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $token -}}
+    {{- $m = findRE `^'(?:[^'\\]|\\.)*'` $code 1 -}}
+    {{- if $m -}}
+      {{- $token = index $m 0 -}}
+      {{- $class = "s1" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $token -}}
+    {{- $m = findRE `^@[A-Za-z_][\w-]*` $code 1 -}}
+    {{- if $m -}}
+      {{- $token = index $m 0 -}}
+      {{- $class = "nd" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $token -}}
+    {{- $m = findRE `^[A-Za-z_][A-Za-z0-9_]*` $code 1 -}}
+    {{- if $m -}}
+      {{- $word := index $m 0 -}}
+      {{- $token = $word -}}
+      {{- $keywords := slice "namespace" "entity" "enum" "type" "view" "partial" "ref" "use" "from" "sql" -}}
+      {{- $types := slice "serial" "bigserial" "smallserial" "integer" "int" "bigint" "smallint" "varchar" "char" "text" "boolean" "timestamp" "timestamptz" "date" "time" "numeric" "decimal" "uuid" "json" "jsonb" "bytea" "real" "double" "float" -}}
+      {{- if in $keywords $word -}}
+        {{- $class = "k" -}}
+      {{- else if in $types $word -}}
+        {{- $class = "nb" -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $token -}}
+    {{- $m = findRE `^\d+(?:\.\d+)?` $code 1 -}}
+    {{- if $m -}}
+      {{- $token = index $m 0 -}}
+      {{- $class = "mi" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $token -}}
+    {{- $m = findRE `^[\s\S]` $code 1 -}}
+    {{- $token = index $m 0 -}}
+  {{- end -}}
+
+  {{- $rest := strings.TrimPrefix $token $code -}}
+  {{- if $class -}}<span class="{{ $class }}">{{ $token }}</span>{{- else -}}{{ $token }}{{- end -}}
+  {{- if $rest -}}{{ partial "highlight-yeti.html" $rest }}{{- end -}}
+{{- end -}}

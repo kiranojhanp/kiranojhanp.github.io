@@ -106,8 +106,10 @@ The PostgreSQL block in `stop-letting-your-orm-own-the-schema.md` was generated 
 its `yeti blog` schema with the Yeti packages and is checked in as ordinary SQL. It is
 not regenerated during the Hugo build (Hugo has no JavaScript plugin step). To change
 it, update the schema block and regenerate the SQL with Yeti, then paste the result
-into the `sql` fence. Chroma has no Yeti lexer, so the `yeti` schema fence itself
-renders as plain text.
+into the `sql` fence. Chroma has no Yeti lexer, so `layouts/_markup/render-codeblock.html`
+routes `yeti` fences through `layouts/partials/highlight-yeti.html`. The tokenizer
+mirrors the Yeti web app's language definition and emits Chroma token classes (`k`,
+`nb`, `nd`, `s1`, `mi`, `c1`).
 
 ### Accordions
 
