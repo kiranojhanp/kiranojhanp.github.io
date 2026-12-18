@@ -1,0 +1,6 @@
+{{- if eq .Type "yeti" -}}
+{{- $highlighted := partial "highlight-yeti.html" .Inner -}}
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yeti" data-lang="yeti">{{ $highlighted | safeHTML }}</code></pre></div>
+{{- else -}}
+{{- transform.Highlight .Inner .Type "" -}}
+{{- end -}}
