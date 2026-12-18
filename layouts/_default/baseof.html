@@ -16,27 +16,41 @@
   {{ $description := $site.description }}
   {{ $canonical := printf "%s/" $site.url }}
   {{ $ogType := "website" }}
+  {{ $ogImage := printf "%s/og-card.png" $site.url }}
   {{ if $isPage }}
     {{ $title = printf "%s | %s" .Title $site.name }}
     {{ $description = .RawSummary }}
     {{ $canonical = printf "%s%s" $site.url .RelPermalink }}
     {{ $ogType = "article" }}
   {{ end }}
+  {{ if eq .Kind "404" }}
+    {{ $title = printf "Page not found | %s" $site.name }}
+    {{ $canonical = printf "%s/404.html" $site.url }}
+  {{ end }}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
   <meta name="author" content="{{ $site.name }}">
   <link rel="canonical" href="{{ $canonical }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ $site.name }}" href="{{ $site.url }}/feed.xml">
   <meta property="og:type" content="{{ $ogType }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $description }}">
   <meta property="og:url" content="{{ $canonical }}">
   <meta property="og:locale" content="en_AU">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{{ $ogImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ $site.name }} — {{ $site.role }}">
+  <meta property="og:site_name" content="{{ $site.name }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ $ogImage }}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {{ partial "structured-data.html" . }}
   {{ $siteCss := slice
     (resources.Get "css/tokens.css")
     (resources.Get "css/base.css")
     (resources.Get "css/components.css")
+    (resources.Get "css/print.css")
     | resources.Concat "css/site.css" | minify | fingerprint
   }}
   <link rel="stylesheet" href="{{ $siteCss.RelPermalink }}">

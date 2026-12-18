@@ -1,6 +1,7 @@
 ---
 title: "Stop Letting Your ORM Own the Schema"
 date: 2026-11-01
+updated: 2026-12-18
 draft: false
 summary: "Prisma, Drizzle, DBML and ZenStack all want to own your schema. Yeti borrows their syntax and exports plain SQL, TypeScript and Zod instead."
 aliases:

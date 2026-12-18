@@ -7,10 +7,19 @@ disableHugoGeneratorInject: true
 disableKinds:
   - taxonomy
   - term
-  - RSS
-  - sitemap
-  - robotsTXT
-  - "404"
+
+outputs:
+  home: [HTML, RSS]
+  section: [HTML]
+  page: [HTML]
+
+outputFormats:
+  RSS:
+    baseName: feed
+    mediaType: application/rss+xml
+    isPlainText: false
+    isHTML: false
+    noUgly: true
 
 markup:
   goldmark:

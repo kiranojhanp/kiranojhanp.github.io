@@ -7,6 +7,9 @@
   {{ range $site.intro }}
   <p>{{ . }}</p>
   {{ end }}
+  {{ with $site.consulting }}
+  <p class="intro-consulting">{{ . }} <a href="mailto:{{ $site.email }}?subject=Engineering%20consulting">{{ $site.email }}</a>.</p>
+  {{ end }}
 </section>
 
 {{ $work := hugo.Data.work }}

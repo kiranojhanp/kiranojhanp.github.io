@@ -141,6 +141,22 @@ main {
   text-wrap: pretty;
 }
 
+.intro-consulting {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.intro-consulting a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition:
+    color 150ms var(--ease-out),
+    text-decoration-color 150ms var(--ease-out);
+}
+
 /* Sections */
 
 .block {
@@ -242,6 +258,35 @@ main {
   line-height: 1.5;
   overflow-wrap: anywhere;
   text-wrap: pretty;
+}
+
+.row-links {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.row-links-label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-right: 0.25rem;
+}
+
+.row-links-link {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition:
+    color 150ms var(--ease-out),
+    text-decoration-color 150ms var(--ease-out);
 }
 
 .row-meta {
@@ -584,13 +629,6 @@ main {
   }
 }
 
-@media print {
-  .toc,
-  .toc-inline {
-    display: none;
-  }
-}
-
 /* Accordions */
 
 site-accordion {
@@ -903,6 +941,72 @@ site-accordion .accordion-item {
   font-size: 0.75rem;
 }
 
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+  transition: color 150ms var(--ease-out);
+}
+
+.site-footer a:hover {
+  color: var(--fg);
+}
+
+/* Post navigation */
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.post-nav-link {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.post-nav-link--older {
+  text-align: right;
+}
+
+.post-nav-label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.post-nav-title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color 150ms var(--ease-out);
+}
+
+.post-nav-link:hover .post-nav-title {
+  color: var(--accent);
+}
+
+@media (max-width: 34rem) {
+  .post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .post-nav-link--older {
+    text-align: left;
+  }
+}
+
 /* Pointer-only interactions */
 
 @media (hover: hover) and (pointer: fine) {
@@ -930,6 +1034,16 @@ site-accordion .accordion-item {
 
   .prose a:hover {
     text-decoration-color: var(--accent);
+  }
+
+  .intro-consulting a:hover {
+    color: var(--fg);
+    text-decoration-color: var(--fg);
+  }
+
+  .row-links-link:hover {
+    color: var(--fg);
+    text-decoration-color: var(--fg);
   }
 }
 

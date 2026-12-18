@@ -8,6 +8,15 @@
   {{- range $field := slice "name" "description" "url" -}}
     {{- with index $item $field -}}{{ else -}}{{ errorf "%s: %q must be a non-empty string" $where $field }}{{ end -}}
   {{- end -}}
+  {{- with $item.posts -}}
+    {{- range . -}}
+      {{- $slug := . -}}
+      {{- $page := site.GetPage (printf "/writing/%s" $slug) -}}
+      {{- if not $page -}}
+        {{- errorf "%s: post slug %q did not resolve" $where $slug -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 
 {{- range site.RegularPages -}}
@@ -24,6 +33,15 @@
     {{- $value = trim $value `"'` -}}
     {{- if not (findRE `^\d{4}-\d{2}-\d{2}$` $value) -}}
       {{- errorf "%s: \"date\" must be YYYY-MM-DD, got %q" $where $value -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $updatedLines := findRE `(?m)^updated\s*:.*$` $raw 1 -}}
+  {{- if $updatedLines -}}
+    {{- $updatedLine := index $updatedLines 0 -}}
+    {{- $updatedValue := trim (replaceRE `^updated\s*:\s*` "" $updatedLine) " \t\r\n" -}}
+    {{- $updatedValue = trim $updatedValue `"'` -}}
+    {{- if not (findRE `^\d{4}-\d{2}-\d{2}$` $updatedValue) -}}
+      {{- errorf "%s: \"updated\" must be YYYY-MM-DD, got %q" $where $updatedValue -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

@@ -4,7 +4,7 @@
 <article class="post">
   <header class="page-head">
     <h1 class="page-title">{{ .Title }}</h1>
-    <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time><span aria-hidden="true"> · </span><span>{{ partial "reading-time.html" . }} min read</span></p>
+    <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ with .Params.updated }}{{ if ne . $.Date }}<span aria-hidden="true"> · </span>Updated <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format "2 January 2006" . }}</time>{{ end }}{{ end }}<span aria-hidden="true"> · </span><span>{{ partial "reading-time.html" . }} min read</span></p>
   </header>
   {{ if gt $headingCount 0 }}
   <nav class="toc-inline" aria-label="On this page">
@@ -33,5 +33,34 @@
   <div class="prose">
     {{ .Content }}
   </div>
+  {{ $pages := sort (where site.RegularPages "Section" "writing") "Date" "desc" }}
+  {{ $newerPage := false }}
+  {{ $olderPage := false }}
+  {{ range $i, $p := $pages }}
+    {{ if eq $p.RelPermalink $.RelPermalink }}
+      {{ if gt $i 0 }}
+        {{ $newerPage = index $pages (sub $i 1) }}
+      {{ end }}
+      {{ if lt $i (sub (len $pages) 1) }}
+        {{ $olderPage = index $pages (add $i 1) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if or $newerPage $olderPage }}
+  <nav class="post-nav" aria-label="More writing">
+    {{ with $newerPage }}
+    <a class="post-nav-link post-nav-link--newer" href="{{ .RelPermalink }}">
+      <span class="post-nav-label">Newer post</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+    {{ with $olderPage }}
+    <a class="post-nav-link post-nav-link--older" href="{{ .RelPermalink }}">
+      <span class="post-nav-label">Older post</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </nav>
+  {{ end }}
 </article>
 {{ end }}

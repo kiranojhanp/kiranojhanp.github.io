@@ -3,14 +3,14 @@
   <div class="row">
     <div class="row-main">
       <span class="row-head">
-        <a class="row-title" href="{{ $item.url }}">{{ $item.name }}</a>
+        <a class="row-title" href="{{ $item.url }}" rel="noopener noreferrer" target="_blank">{{ $item.name }}</a>
         {{ with $item.npm }}
-        <a class="row-badge" href="{{ . }}" aria-label="{{ $item.name }} on npm">
+        <a class="row-badge" href="{{ . }}" aria-label="{{ $item.name }} on npm" rel="noopener noreferrer" target="_blank">
           {{ partial "icons/npm.html" $ }}
         </a>
         {{ end }}
         {{ with $item.brew }}
-        <a class="row-badge" href="{{ . }}" aria-label="{{ $item.name }} on Homebrew">
+        <a class="row-badge" href="{{ . }}" aria-label="{{ $item.name }} on Homebrew" rel="noopener noreferrer" target="_blank">
           {{ partial "icons/brew.html" $ }}
         </a>
         {{ end }}
@@ -30,6 +30,17 @@
         {{ end }}
       </span>
       <span class="row-desc">{{ $item.description }}</span>
+      {{ with $item.posts }}
+      <span class="row-links">
+        <span class="row-links-label">Writing:</span>
+        {{ range $index, $slug := . }}
+          {{ $page := site.GetPage (printf "/writing/%s" $slug) }}
+          {{ if $page }}
+            {{ if gt $index 0 }}<span aria-hidden="true">, </span>{{ end }}<a class="row-links-link" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+          {{ end }}
+        {{ end }}
+      </span>
+      {{ end }}
     </div>
     {{ with $item.year }}<span class="row-meta">{{ . }}</span>{{ end }}
   </div>

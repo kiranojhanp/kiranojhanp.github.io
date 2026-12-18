@@ -10,7 +10,7 @@
     {{- $section := default "" $link.section }}
     {{- $icon := default "" $link.icon }}
     {{- if or (ne $section "writing") $hasPosts }}
-    <a href="{{ $link.href }}"{{ if and $section (eq $section $current) }} aria-current="page"{{ end }}{{ if $icon }} class="nav-icon nav-icon--{{ $icon }}" aria-label="{{ $link.label }}"{{ end }}>{{ if $icon }}{{ partial (printf "icons/%s.html" $icon) $ }}{{ else }}{{ $link.label }}{{ end }}</a>
+    <a href="{{ $link.href }}"{{ if and $section (eq $section $current) }} aria-current="page"{{ end }}{{ if eq $link.href "https://github.com/kiranojhanp" }} rel="noopener noreferrer" target="_blank"{{ end }}{{ if $icon }} class="nav-icon nav-icon--{{ $icon }}" aria-label="{{ $link.label }}"{{ end }}>{{ if $icon }}{{ partial (printf "icons/%s.html" $icon) $ }}{{ else }}{{ $link.label }}{{ end }}</a>
     {{- end }}
     {{- end }}
     {{ partial "theme-toggle.html" . }}

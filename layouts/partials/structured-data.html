@@ -1,0 +1,35 @@
+{{- $site := hugo.Data.site -}}
+{{- $ogImage := printf "%s/og-card.png" $site.url -}}
+{{- if .IsHome -}}
+<script type="application/ld+json">{{ dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" $site.name
+  "jobTitle" $site.role
+  "description" $site.description
+  "url" (printf "%s/" $site.url)
+  "image" $ogImage
+  "sameAs" (slice $site.github)
+  "homeLocation" (dict "@type" "Place" "name" $site.location)
+| jsonify | safeJS }}</script>
+{{- else if .IsPage -}}
+{{- $published := .Date.Format "2006-01-02" -}}
+{{- $modified := $published -}}
+{{- with .Params.updated -}}
+  {{- $modified = time.Format "2006-01-02" . -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" .Title
+  "description" .RawSummary
+  "image" $ogImage
+  "datePublished" $published
+  "dateModified" $modified
+  "url" (printf "%s%s" $site.url .RelPermalink)
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" (printf "%s%s" $site.url .RelPermalink))
+  "inLanguage" "en-AU"
+  "author" (dict "@type" "Person" "name" $site.name "url" (printf "%s/" $site.url) "image" $ogImage)
+  "publisher" (dict "@type" "Person" "name" $site.name "url" (printf "%s/" $site.url) "image" (dict "@type" "ImageObject" "url" $ogImage))
+| jsonify | safeJS }}</script>
+{{- end -}}

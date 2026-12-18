@@ -1,0 +1,84 @@
+/* Print styles: quiet, light-only, no chrome. */
+
+@media print {
+  :root,
+  html[data-theme="dark"],
+  html:not([data-theme]) {
+    --bg: #ffffff;
+    --fg: #1b1b19;
+    --muted: #6a6a65;
+    --rule: #e3e3dd;
+    --accent: #3f6280;
+    --code-bg: #f1f1ec;
+    --selection: #dce5ec;
+  }
+
+  html {
+    background: #fff;
+  }
+
+  body {
+    background: #fff;
+    color: #1b1b19;
+  }
+
+  .site-header,
+  .site-footer,
+  .toc,
+  .toc-inline,
+  .starfield,
+  .grain,
+  .skip-link,
+  .theme-toggle,
+  .post-nav,
+  .more {
+    display: none !important;
+  }
+
+  .site-header,
+  .site-footer,
+  main {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  a {
+    color: #1b1b19;
+  }
+
+  .prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  .prose a[href^="#"]::after,
+  .prose a[href^="/"]::after {
+    content: none;
+  }
+
+  pre,
+  blockquote,
+  table,
+  figure,
+  img {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  .prose pre,
+  .prose code {
+    background: #f1f1ec !important;
+    border: 1px solid #e3e3dd;
+  }
+}

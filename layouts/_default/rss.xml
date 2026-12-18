@@ -1,0 +1,22 @@
+{{- $site := hugo.Data.site -}}
+{{- $pages := first 20 (sort (where site.RegularPages "Section" "writing") "Date" "desc") -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $site.name }}</title>
+    <link>{{ $site.url }}/</link>
+    <description>{{ $site.description }}</description>
+    <language>en-au</language>
+    <lastBuildDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    <atom:link href="{{ $site.url }}/feed.xml" rel="self" type="application/rss+xml" />
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ $site.url }}{{ .RelPermalink }}</link>
+      <guid>{{ $site.url }}{{ .RelPermalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <description>{{ .RawSummary | htmlEscape }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

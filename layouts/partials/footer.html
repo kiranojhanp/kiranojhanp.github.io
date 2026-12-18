@@ -1,3 +1,14 @@
+{{- $site := hugo.Data.site -}}
 <footer class="site-footer">
-  <span>&copy; {{ now.Year }} {{ hugo.Data.site.name }}</span>
+  <span class="footer-inner">
+    <span>&copy; {{ now.Year }} {{ $site.name }}</span>
+    <span aria-hidden="true"> · </span>
+    <span>{{ $site.location }}</span>
+    <span aria-hidden="true"> · </span>
+    <a href="mailto:{{ $site.email }}">Email</a>
+    <span aria-hidden="true"> · </span>
+    <a href="{{ $site.github }}" rel="noopener noreferrer" target="_blank">GitHub</a>
+    <span aria-hidden="true"> · </span>
+    <a href="/feed.xml">RSS</a>
+  </span>
 </footer>
