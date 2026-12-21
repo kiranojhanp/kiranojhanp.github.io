@@ -2,7 +2,7 @@
 title: "AI Can Read the Library. It Cannot Be the Guru."
 date: 2026-12-21
 draft: false
-summary: "Hinduism is a way of life with a vast library and a living teacher tradition. AI can solve the access problem. It cannot replace the guru."
+summary: "Hinduism is a way of life with a vast library and a living teacher tradition. AI can lower the cost of reading it. It cannot replace the guru — and people of other faiths can use the framework without converting."
 aliases:
   - /writing/four-dimensions-of-life/
 ---
@@ -58,13 +58,23 @@ The useful division of labor is something like this:
 
 AI can read the library. It cannot be the guru. A search engine that sounds like a saint is still a search engine.
 
+## For people of other faiths
+
+Hinduism is not a single system, so there is no clean line between its “way of life” and its “religion.” The four aims come embedded in a world of metaphysics, practice and community. A framework can still be used without accepting every claim inside it.
+
+A Christian, Muslim, Jew, Buddhist, secular humanist or person of no faith can ask the four questions — what is owed, what is being built, what is being experienced, what is being sought — without adopting Hindu views of God, the self, karma or rebirth. The questions are portable because they name dimensions of any human life. That does not make them a neutral self-help product. They are Hindu answers to persistent human questions, and they have been argued over within the tradition for centuries.
+
+The portable part is a discipline of attention. A person outside the tradition can borrow the four-aim audit, the idea of one's own duty (svadharma), the practice of acting without clinging to results, or the discipline of self-inquiry, and test whether they make life clearer. A teacher from a Hindu lineage can also be a useful guide to a person of another faith without becoming that person's religious authority. The relationship can be apprenticeship and inquiry without conversion.
+
+Borrowing is not the same as extracting. It should come with attribution, context and respect for the people who kept the practice alive. Some practices belong to a lineage and require initiation or community; nobody is entitled to those just by reading about them. But a person does not have to become Hindu to learn from a Hindu framework, and a Hindu does not have to treat every framework as a rival. The point is to become more attentive to one's own life, not to collect traditions like souvenirs.
+
 ## A small example
 
 The four aims are not only for renunciants. They are useful in ordinary decisions. A job offer is not only an artha question; it also changes what a person owes at home, how much space remains for kāma and whether the work serves something beyond status. A family obligation is not only a dharma question; it can be a source of kāma or a threat to the material base. The four aims make those dimensions visible without pretending they can be reduced to one score.
 
 That is the part of the problem AI can help with now. It can turn a messy daily brain dump into a small set of actions sorted by primary aim — but it cannot decide what the user's dharma is, what a relationship requires or whether a particular teaching is true. It can keep the map in front of the traveller.
 
-The workflow built for this is a small Agent Skill: [purushartha-life-assistant](https://github.com/kiranojhanp/skills/tree/main/skills/purushartha-life-assistant). A `GOALS.md` names the current season and main aim. A daily dump is sorted into non-negotiables, main missions, side missions and a holding list. Every task gets one primary aim and, when useful, a secondary one. The skill does not edit goals, invent moral answers or pretend to be a spiritual teacher. It is a filing clerk for the four-aim framework.
+The workflow built for this is a small Agent Skill: [purushartha-life-assistant](https://github.com/kiranojhanp/skills/tree/main/skills/purushartha-life-assistant). A `GOALS.md` names the current season and main aim. A daily dump is sorted into non-negotiables, main missions, side missions and a holding list. Every task gets one primary aim and, when useful, a secondary one. The skill does not edit goals, invent moral answers or pretend to be a spiritual teacher. It is a filing clerk for the four-aim framework. It works for a Hindu, a Christian or a secular user because the labels are questions, not membership tests.
 
 That is a narrow example of a larger point. AI can lower the cost of reading, comparing and applying the tradition's frameworks. It cannot supply the thing that made the guru–śiṣya relationship authoritative in the first place: a life that has been formed by the teaching and a relationship that is accountable to another person.
 
