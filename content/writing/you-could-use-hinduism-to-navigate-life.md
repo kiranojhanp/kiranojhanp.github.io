@@ -2,7 +2,7 @@
 title: "You Could Use Hinduism to Navigate Life"
 date: 2026-12-21
 draft: false
-summary: "Hinduism is a way of life with a vast library and a living teacher tradition. Its frameworks can help anyone navigate modern life, and AI can lower the cost of reading them — without replacing the guru."
+summary: "Hinduism's four aims offer a bigger picture than a flat to-do list. A small AI workflow sorts a daily brain dump into dharma, artha, kāma and mokṣa while leaving judgment to the person."
 aliases:
   - /writing/four-dimensions-of-life/
   - /writing/ai-can-read-the-library/
@@ -10,86 +10,53 @@ aliases:
 
 Hinduism is usually introduced through its gods. There are many of them, with many names and forms, and the festivals and temples are hard to miss. That introduction is not wrong. It just makes Hinduism sound like a religion of beliefs.
 
-It is a religion, but it is not only a religion of beliefs. It is a way of life. Its central questions are practical: what you owe, how you make a living, how you enjoy the life you have been given, and what all of this is for? The four puruṣārthas — dharma, artha, kāma and mokṣa — are the clearest statement of that orientation.[^1]
+It is a religion, but not only a religion of beliefs. It is a way of life, and its central questions are practical: what you owe, how you make a living, how you enjoy the life you have been given, and what all of this is for? The four puruṣārthas, dharma, artha, kāma and mokṣa, are the clearest statement of that orientation.[^1]
 
-They are not four hobbies. Dharma covers duty, relationship, integrity and the order that makes a life liveable with other people. Artha is the material and practical side: work, money, skills and security. Kāma is enjoyment, intimacy, beauty and everything that makes a day worth experiencing. Mokṣa is release, self-knowledge and the limit of every other pursuit. The classical texts do not treat these as a simple checklist; they argue about their scope, rank and relation to one another.[^2] The point is not that the list is neat. The point is that it refuses to let one part of life pretend to be the whole.
+Dharma covers what is owed: duty, relationship, integrity and the order that makes a life liveable with other people. Artha is the material and practical side: work, money, skills and security. Kāma is enjoyment, intimacy, beauty and everything that makes a day worth experiencing. Mokṣa is release, self-knowledge and the limit of every other pursuit. The classical texts do not treat these as a simple checklist; they argue about their scope, rank and relation to one another.[^2] The list is not meant to be neat. It is meant to stop one part of life from pretending to be the whole.
 
-The rest of the tradition keeps asking the same practical question. The Kāmasūtra maps different aims to different stages of life. Manu places liberation after debts to teachers, ancestors and the community. Yājñavalkya says no stage of life is itself the cause of dharma; practice is.[^3] Whatever one makes of the social world these texts assume, the underlying move is clear: a human life has duties, seasons and a direction. It is something to be understood and lived, not just believed.
+The rest of the tradition keeps asking how those aims fit into an actual life. The Kāmasūtra maps different aims to different stages of life. The laws of Manu place liberation after debts to teachers, ancestors and the community. Yājñavalkya says no stage of life is itself the cause of dharma; practice is.[^3] Whatever one makes of the social world these texts assume, the same idea runs through them: a human life has duties, seasons and a direction. It is something to be understood and lived, not just believed.
 
-But a way of life needs a way to find its way.
+But a way of life still needs a way to find its way. Knowing that a life has four dimensions does not tell you which one is out of proportion this season, or what to do when they conflict.
+
+## Why a random to-do list is not enough
+
+A list does not answer that question. Everything goes into one queue: reply to an email, finish the invoice, call home, buy groceries, read a chapter, worry about money. The list tells you what might be done next. It says nothing about what kind of good a task serves, which part of life it belongs to, or what season the list belongs to.
+
+When every task sits in the same queue, the loudest or easiest one sets the standard. Paid work can easily become the whole of life. Family and obligations turn into guilt. Enjoyment waits until the work is finished, and the question of what all of it is for never gets a slot. The same person can owe something to a parent, need to earn a living, want to enjoy a walk and want to be free of wanting. The four aims do not pretend those goods can be priced in one currency.
+
+Each task can then get one primary aim: what good is it serving now? The list is read against the season, not urgency alone. Giving each aim twenty-five percent would miss the point. What matters is the season: a main aim, obligations that cannot be dropped, side aims that need protection and a horizon beyond today's tasks. A job offer is not only an artha question; it also changes what a person owes at home, how much space remains for kāma and whether the work serves something beyond status. A family obligation is more than a dharma question too: it can be a source of kāma or a threat to the material base. Naming those dimensions does not reduce them to one score.
+
+Mokṣa can make the framework sound like something only for renunciants. The other three aims belong to ordinary life, though, and mokṣa is the limit that keeps them from becoming the whole of it. All four are useful in ordinary decisions.
 
 ## A library, not a manual
 
-Hinduism has no single founder, no single central authority and no single universally binding creed. It is a family of traditions: Vedic and Upaniṣadic, epic and Purāṇic, Śaiva, Vaiṣṇava, Śākta, Smārta; dualist, qualified non-dualist and non-dualist. They share texts and practices, and they disagree about metaphysics, ritual, authority and even the status of the guru.[^4]
+The four aims are not a productivity formula invented for the modern day. They come out of a tradition with no single manual. Hinduism has no founder, no central authority and no universally binding creed. It is a family of traditions: Vedic and Upaniṣadic, epic and Purāṇic, Śaiva, Vaiṣṇava, Śākta and Smārta; dualist, qualified non-dualist and non-dualist schools. They share texts and practices, and they disagree about metaphysics, ritual, authority and even the status of the guru.[^4]
 
-The result is not a shortage of wisdom. It is a library. A very large, old, multilingual, argumentative library.
+The result is a very large, old, multilingual, argumentative library, not a shortage of wisdom.
 
-No ordinary person could read the whole thing before deciding how to live. Most people would not have the language, the time or the training to move between the Vedas, the Upanishads, the epics, the Purāṇas, the dharma texts, the commentaries and the living traditions that interpret them. A literate scholar might spend a lifetime on a fraction of it. That is before asking which text speaks to this person, at this stage, with this temperament, in this situation.
+Nobody could read the whole thing before deciding how to live. Most people would not have the language, time or training to move between the Vedas, the Upanishads, the epics, the Purāṇas, the dharma texts, the commentaries and the living traditions that interpret them. A literate scholar might spend a lifetime on a fraction of it. And that is before asking which text speaks to this person, at this stage, with this temperament, in this situation.
 
-The tradition knew this. That is why the guru is not a decorative figure in Hindu life. The guru–śiṣya parampara was the guidance layer.
+A library that large does not answer a personal question by itself. Someone has to connect it to a particular life. The tradition's answer was the guru–śiṣya parampara, the teacher–student lineage: a teacher took on a student, chose teachings suited to that person, corrected mistakes, showed how to live and passed on a lineage of practice. The relationship was not meant to replace inquiry. The Bhagavad Gītā recommends approaching a teacher with humility, inquiry and service (4.34), and the tradition's own teachers warn against blind obedience.[^5]
 
-## The guru was not a search box
+The system was demanding. It required proximity, time, trust, submission and a teacher who was actually available. It worked when there was a family guru, a local community, a living lineage and a student willing to stay. It left out anyone without those conditions. In a mobile, urban, partly digital world, many people have no family guru to ask, no local teacher they trust and no clear way to know which of the many traditions and texts is speaking to them.
 
-In the classical picture, the guru does more than deliver information. The guru receives a student, selects teachings suited to that person, corrects mistakes, demonstrates a way of living and passes on a lineage of practice. The tradition recognizes different levels of guru, from a family teacher to a satguru, and it allows a serious seeker to learn from more than one teacher at different stages. The relationship is not supposed to be a substitute for inquiry; the Bhagavad Gītā recommends approaching a teacher with humility, inquiry and service (4.34), and the tradition's own teachers warn against blind obedience.[^5]
+The bottleneck was never a lack of frameworks; it was the cost of getting guidance. The philosophy and the library were already there. What stood between them and a person's Tuesday morning was a teacher.
 
-The guru is also not supposed to do the practice for the disciple. Swami Sivananda put it plainly: the guru can guide, clear doubts and point out the path, “but it is the disciple himself who has to walk every step in the spiritual path.” The same source adds: “The Guru cannot do Sadhana for the student.”[^6]
-
-This is the first thing to understand about the guru system. It was a way of transmitting a way of life, not a way of avoiding the work of living it. It connected a vast library to a particular person and a particular life. The guru was the filter, the teacher and the witness.
-
-It was also a heavy system. It required proximity, time, trust, submission and a teacher who was actually available. It worked when there was a family guru, a local community, a living lineage and a student willing to stay. It left out anyone without those conditions. In a mobile, urban, partly digital world, many people have no family guru to ask, no local teacher they trust and no clear way to know which of the many traditions and texts is speaking to them.
-
-The bottleneck, then, was never a lack of frameworks. It was the cost of accessing guidance. The philosophy was there. The library was there. The line between the library and a person's Tuesday morning was thin only if a teacher was standing in it.
+In the last few years, AI has appeared at that bottleneck too.
 
 ## What AI actually changes
 
-AI does not have realization, lineage or spiritual authority. It cannot give dīkṣā, sit with a student, live a teaching or take responsibility for another person's life. It may be confident and wrong. It can repeat the biases of its training data, flatten disagreements and tell a persuasive story that has no life behind it.
+The change is at the point of access. AI can find relevant passages across more texts than a person can hold in memory, explain a Sanskrit term, compare two commentaries, translate a difficult idea into ordinary language and ask what a teaching might mean for a decision at hand. It can also remember the goals and constraints a person has already stated and keep more than one aim in view: the need to earn money, the duty to family, the wish to enjoy the life one has, and the question of what all this is for.
 
-What it can do is make the library readable at the point of need.
+For someone without a local teacher, that is the difference between a closed library and an open one. It is a first pass: a patient tutor that helps a student arrive at better questions.
 
-It can find relevant passages across more texts than a person can hold in memory. It can explain a Sanskrit term, compare two commentaries, translate a difficult idea into ordinary language and ask what a teaching might mean for a decision at hand. It can remember the goals and constraints a person has already stated and keep more than one aim in view: the need to earn money, the duty to family, the wish to enjoy the life one has, and the question of what all this is for.
-
-That is not nothing. For someone without a local teacher, it is the difference between a library that is closed and a library that can be opened. It is the first pass: not the final authority, but a patient tutor that can help a student arrive at better questions.
-
-The useful division of labor is something like this:
-
-- **AI handles access.** Search, translation, comparison, explanation, memory and daily application.
-- **The tradition handles authority.** The texts, commentaries, communities and living teachers remain the reference points against which the AI's answers are checked.
-- **The guru handles formation.** Initiation, example, correction, accountability and the relationship of trust that no system can automate.
-- **The practitioner handles practice.** No tool can do the sadhana for the person who has to live it.
-
-AI can read the library. It cannot be the guru. A search engine that sounds like a saint is still a search engine.
-
-## The credible-commitment problem
-
-Game theory is a formal language for situations in which players' actions affect each other. It starts by specifying the players, their available moves, the possible outcomes and how each player ranks those outcomes. It does not assume that people are selfish: a player can rationally prefer fairness, family, honor or liberation to personal gain. One of Bonanno's warnings is that equating rationality with selfishness is a mistake.[^7]
-
-That is a useful way to read the four aims. A life is not a single utility function. The same person can owe something to a parent, need to earn a living, want to enjoy a walk and want to be free of wanting. The four aims do not pretend those goods can be priced in one currency. They make the payoffs plural.
-
-Game theory also sharpens the guru's problem. A threat or promise is credible only if the person would actually carry it out when the moment comes. Backward induction strips away strategies that rest on incredible threats; subgame-perfect equilibrium asks for a best response at every point, not just along the path someone hopes to play.[^8] A teacher's authority has a similar structure. Anyone can claim to be a guide. The claim becomes credible through conduct, lineage, community and a record of how the teacher behaves when the student is difficult, the teaching is inconvenient and nobody is watching. Reputation is not proof of realization. It is a record that other people can observe and update.
-
-AI has no such record with a particular student. It can sound authoritative, and it can be right; it does not bear a cost for being wrong, has no future in which it must live with the consequences, and cannot bind itself to a relationship. Its claims cost it nothing and do not constrain its future behavior. It can help a person lay out the game: the players, the possible moves, the likely responses and the costs. It cannot make the costly commitment that makes a guru a guru.
-
-One more idea fits modern life: incomplete information. Imperfect information means you do not know what happened before; incomplete information means, in Bonanno's phrase, that a player “does not quite know what game she is playing.”[^9] That describes a person whose career has been disrupted, who has moved countries, or who is reconsidering what a good life looks like. The four aims can help describe the game: what season is this, what is the main aim, what is a non-negotiable, what is a side mission? The answer is a hypothesis, not a revelation. AI can help write the hypothesis down and revise it; it cannot tell you which game you are actually in.
-
-None of this reduces spiritual life to a game. Game theory is a lens on one part of it: how trust, credibility and uncertainty work when one person asks another for guidance. The four aims are not a payoff matrix. They are a way of refusing to pretend there is only one payoff.
-
-## For people of other faiths
-
-Hinduism is not a single system, so there is no clean line between its “way of life” and its “religion.” The four aims come embedded in a world of metaphysics, practice and community. A framework can still be used without accepting every claim inside it.
-
-A Christian, Muslim, Jew, Buddhist, secular humanist or person of no faith can ask the four questions — what is owed, what is being built, what is being experienced, what is being sought — without adopting Hindu views of God, the self, karma or rebirth. The questions are portable because they name dimensions of any human life. That does not make them a neutral self-help product. They are Hindu answers to persistent human questions, and they have been argued over within the tradition for centuries.
-
-The portable part is a discipline of attention. A person outside the tradition can borrow the four-aim audit, the idea of one's own duty (svadharma), the practice of acting without clinging to results, or the discipline of self-inquiry, and test whether they make life clearer. A teacher from a Hindu lineage can also be a useful guide to a person of another faith without becoming that person's religious authority. The relationship can be apprenticeship and inquiry without conversion.
-
-Borrowing is not the same as extracting. It should come with attribution, context and respect for the people who kept the practice alive. Some practices belong to a lineage and require initiation or community; nobody is entitled to those just by reading about them. But a person does not have to become Hindu to learn from a Hindu framework, and a Hindu does not have to treat every framework as a rival. The point is to become more attentive to one's own life, not to collect traditions like souvenirs.
+The workflow here uses that access. It asks AI to hold a stated season, a few aims and a messy daily dump in view at the same time and return a short, ordered list. Choosing the season, naming the non-negotiables and deciding what to do when aims collide stay with the person.
 
 ## A real run of the skill
 
-The four aims are not only for renunciants. They are useful in ordinary decisions. A job offer is not only an artha question; it also changes what a person owes at home, how much space remains for kāma and whether the work serves something beyond status. A family obligation is not only a dharma question; it can be a source of kāma or a threat to the material base. The four aims make those dimensions visible without pretending they can be reduced to one score.
+The workflow built for this is a small Agent Skill (a Markdown workflow an AI agent can load): [purushartha-life-assistant](https://github.com/kiranojhanp/skills/tree/main/skills/purushartha-life-assistant). A `GOALS.md` file is the season hypothesis written down: it names the current season and main aim, the non-negotiables, the side aims and the horizon. The skill sorts a raw daily dump into non-negotiables, main missions, side missions and a holding list called Later. Every task gets one primary aim and, when useful, a secondary one. It does not edit goals or invent moral answers; it returns a sorted list for the user to review.
 
-That is where AI can help now. The workflow built for this is a small Agent Skill: [purushartha-life-assistant](https://github.com/kiranojhanp/skills/tree/main/skills/purushartha-life-assistant). A `GOALS.md` names the current season and main aim. A daily dump is sorted into non-negotiables, main missions, side missions and a holding list. Every task gets one primary aim and, when useful, a secondary one. The skill does not edit goals, invent moral answers or pretend to be a spiritual teacher. It is a filing clerk for the four-aim framework.
-
-This is not a mock-up. The Markdown below is the output of a fresh agent run using the published skill. The goals file:
+Here is the output of a fresh agent run using the published skill. The goals file:
 
 ```markdown
 season: build a base in the West
@@ -136,17 +103,37 @@ The output from the skill:
 - Bedtime reading keeps turning into scrolling.
 ```
 
-The assistant extracted four actions, gave each a primary aim, put the family call above the paid work because family was a non-negotiable, kept the invoice as the main mission, moved the hike to a side mission and the reading to Later, and left the worry in Notes instead of turning it into a fake task. It did not decide whether the invoice mattered more than the family call. The goals file already made family non-negotiable; the user still has to decide what to do when both collide.
+The assistant pulled out four actions and gave each one primary aim. The family call went under Non-negotiables, ahead of paid work, because the goals file made family non-negotiable; the invoice stayed the main mission because artha is the season's main aim. Kāma and mokṣa are both listed as side aims, but the hike was a concrete plan for Saturday, so it went under Side missions. The bedtime reading was a recurring intention already slipping into scrolling, so it went to Later, with the pattern noted. The worry about money stayed in Notes too, because it was not an action. The assistant did not decide on its own that family mattered more than paid work; it followed the goals file. The file already made family non-negotiable, and the user still has to decide what to do when both collide.
 
-The skill works for a Hindu, a Christian or a secular user because the labels are questions, not membership tests. It doesn't make the user a Hindu, and it doesn't make the model a guru. It just keeps the four aims in view long enough to make a list.
+The raw dump held four actions and a worry. The output turns that into a small picture of the day: an obligation that outranks the queue, one main mission, one side mission, one task kept for Later and one worry that is not a task.
+
+## For people of other faiths
+
+Nothing in the workflow requires sharing the beliefs behind it. The labels are questions rather than membership tests, so people of other faiths, or of none, can use them. Hinduism is not a single system, so there is no clean line between its “way of life” and its “religion.” The four aims come embedded in a world of metaphysics, practice and community. A framework can still be used without accepting every claim inside it.
+
+A Christian, Muslim, Jew, Buddhist, secular humanist or person of no faith can ask the four questions (what is owed, what is being built, what is being experienced, what is being sought) without adopting Hindu views of God, the self, karma or rebirth. The questions travel because they name dimensions of any human life. That does not make them a neutral self-help product. They are Hindu answers to persistent human questions, and people have argued over them within the tradition for centuries.
+
+The portable part is a discipline of attention. Someone outside the tradition can borrow the four-aim audit (asking those four questions of a decision), the idea of one's own duty (svadharma), the practice of acting without clinging to results, or the discipline of self-inquiry, and see whether any of it makes life clearer. A teacher from a Hindu lineage can also be a useful guide to a person of another faith without becoming that person's religious authority. That relationship can be apprenticeship and inquiry without conversion.
+
+Borrowing is not extracting. It should come with attribution, context and respect for the people who kept the practice alive. Some practices belong to a lineage and require initiation or community; reading about them does not entitle anyone to them. That said, a person does not have to become Hindu to learn from a Hindu framework, and a Hindu does not have to treat every framework as a rival. The point is to become more attentive to one's own life, not to collect traditions like souvenirs.
+
+## A warning: AI is not a guru
+
+The workflow gives AI a narrow role. It is worth saying plainly what that role is not: AI has no realization, lineage or spiritual authority. It cannot give initiation (dīkṣā), sit with a student, live a teaching or take responsibility for another person's life. It can be confident and wrong. It can repeat the biases of its training data, flatten disagreements and tell a persuasive story that has no life behind it.
+
+A guru was never just someone who had read more books. In the classical picture, a guru took on a student, chose teachings suited to that person, corrected mistakes, showed how to live and passed on a lineage of practice. The disciple still had to do the work. Swami Sivananda put it plainly: a guru can guide, clear doubts and point out the path, “but it is the disciple himself who has to walk every step in the spiritual path.” The same source adds: “The Guru cannot do Sadhana for the student.”[^6]
+
+The gap between a claim and a track record is what game theory calls the problem of credible commitment. A promise counts only if the person would actually carry it out when the moment comes. Anyone can claim to be a guide, but the claim becomes credible through conduct, lineage, community and a record of how the teacher behaves when the student is difficult, the teaching is inconvenient and nobody is watching. Reputation is not proof of realization. It is a record that other people can observe and update.[^7]
+
+AI has no such record with a particular student. It can sound authoritative, and it can be right, but it does not bear a cost for being wrong. It has no future in which it must live with the consequences, and it cannot bind itself to a relationship. Its claims cost it nothing and do not constrain what it does next. It can help a person lay out the options, the likely responses and the costs, but it cannot make the costly commitment that makes a guru a guru.
+
+This is why the skill is a filing clerk, not a guru. It extracts actions, assigns aims and sorts them against a season you wrote down. It does not choose the season for you, edit your goals, invent moral answers or resolve a collision between two aims. When the family call and the invoice demand the same hour, the list can show you the trade-off. The decision is still yours.
+
+None of this makes the framework unusable. It only sets the boundary. AI can be a patient tutor and a study partner. It can help write a season down and revise it; it cannot tell you which season you are actually in. The texts, commentaries, communities and living teachers remain the reference points against which its answers are checked. Used well, it should make the seeker more capable of asking, testing, practicing and finding real teachers, not more dependent on a machine that speaks with false certainty.
 
 ## What remains human
 
-The guru was never just a person who had read more books. The guru was a person who had lived the teaching, who could see where the student was stuck and who could be held to account for the guidance given. That is why the relationship could not be replaced by a manuscript. It is also why it cannot be replaced by a model.
-
-The modern seeker does not have to choose between “trust a guru completely” and “read everything alone.” The tradition has always been more plural and more demanding than that. AI can make the library navigable, but it should make the seeker more capable of asking, testing, practicing and finding real teachers — not more dependent on a machine that speaks with false certainty.
-
-The library is bigger than any one life. AI can help a person find their way into it. The guru is the one who has walked through it. The path still has to be walked.
+The workflow does not remove judgment; it makes the material for judgment easier to see. A daily list is still not a life. The aim is not another productivity score or a perfect map. It is to keep the bigger picture in view long enough to act: what you owe, what you are building, what makes the day worth living and what all of this is for. The framework does not decide those things for you. It keeps them in front of you while you decide, and the path still has to be walked.
 
 [^1]: Hinduism as a way of life is a broad description, not a claim that every Hindu tradition defines the good life in the same way. For the four aims and their history, see Patrick Olivelle, “From Trivarga to Puruṣārtha: A Chapter in Indian Moral Philosophy,” *Journal of the American Oriental Society* 139, no. 2 (2019): 381–396, https://doi.org/10.7817/jameroriesoci.139.2.0381. Olivelle argues that the older scheme is the *trivarga* (dharma, artha, kāma); *mokṣa* is added later and “rests uneasily” beside the other three because it requires cessation rather than coordinated pursuit. The fourfold list is therefore a later working framework, not a single timeless creed.
 
@@ -160,8 +147,4 @@ The library is bigger than any one life. AI can help a person find their way int
 
 [^6]: C.V. Rajan, “Understanding the role and purpose of Guru in Hinduism,” quoting Swami Sivananda: “The Guru can guide the student, clear his doubts, pave the way, remove the snares, pitfalls and obstacles and throw light on the path. But it is the disciple himself who has to walk every step in the spiritual path.” The same passage says, “The Guru cannot do Sadhana for the student.”
 
-[^7]: Giacomo Bonanno, *Game Theory: An Open Access Textbook*, 3rd ed. (2024), pp. 13–25, esp. pp. 19–25. Bonanno defines a game-frame by players, strategies, outcomes and an outcome function, then adds each player's ranking of outcomes; he explicitly warns that assuming players are selfish and greedy is a common mistake (p. 20). Page references follow the open-access PDF and the extracted notes.
-
-[^8]: Bonanno, *Game Theory*, pp. 84–90, 133 and 564–569. On backward induction, incredible threats and subgame-perfect equilibrium, see pp. 87–90 and 133; on reputation and credible signaling under incomplete information, see pp. 564–569.
-
-[^9]: Bonanno, *Game Theory*, pp. 524–529. The quotation at p. 524 distinguishes imperfect information (a player may not know previous choices) from incomplete information (a player “does not quite know what game she is playing”). For the Bayesian treatment of incomplete information, see pp. 527–529.
+[^7]: Giacomo Bonanno, *Game Theory: An Open Access Textbook*, 3rd ed. (2024), pp. 564–569, on reputation and credible signaling under incomplete information.
