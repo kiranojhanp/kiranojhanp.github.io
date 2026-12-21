@@ -59,6 +59,20 @@ The useful division of labor is something like this:
 
 AI can read the library. It cannot be the guru. A search engine that sounds like a saint is still a search engine.
 
+## The credible-commitment problem
+
+Game theory is a formal language for situations in which players' actions affect each other. It starts by specifying the players, their available moves, the possible outcomes and how each player ranks those outcomes. It does not assume that people are selfish: a player can rationally prefer fairness, family, honor or liberation to personal gain. One of Bonanno's warnings is that equating rationality with selfishness is a mistake.[^7]
+
+That is a useful way to read the four aims. A life is not a single utility function. The same person can owe something to a parent, need to earn a living, want to enjoy a walk and want to be free of wanting. The four aims do not pretend those goods can be priced in one currency. They make the payoffs plural.
+
+Game theory also sharpens the guru's problem. A threat or promise is credible only if the person would actually carry it out when the moment comes. Backward induction strips away strategies that rest on incredible threats; subgame-perfect equilibrium asks for a best response at every point, not just along the path someone hopes to play.[^8] A teacher's authority has a similar structure. Anyone can claim to be a guide. The claim becomes credible through conduct, lineage, community and a record of how the teacher behaves when the student is difficult, the teaching is inconvenient and nobody is watching. Reputation is not proof of realization. It is a record that other people can observe and update.
+
+AI has no such record with a particular student. It can sound authoritative, and it can be right; it does not bear a cost for being wrong, has no future in which it must live with the consequences, and cannot bind itself to a relationship. Its claims cost it nothing and do not constrain its future behavior. It can help a person lay out the game: the players, the possible moves, the likely responses and the costs. It cannot make the costly commitment that makes a guru a guru.
+
+One more idea fits modern life: incomplete information. Imperfect information means you do not know what happened before; incomplete information means, in Bonanno's phrase, that a player “does not quite know what game she is playing.”[^9] That describes a person whose career has been disrupted, who has moved countries, or who is reconsidering what a good life looks like. The four aims can help describe the game: what season is this, what is the main aim, what is a non-negotiable, what is a side mission? The answer is a hypothesis, not a revelation. AI can help write the hypothesis down and revise it; it cannot tell you which game you are actually in.
+
+None of this reduces spiritual life to a game. Game theory is a lens on one part of it: how trust, credibility and uncertainty work when one person asks another for guidance. The four aims are not a payoff matrix. They are a way of refusing to pretend there is only one payoff.
+
 ## For people of other faiths
 
 Hinduism is not a single system, so there is no clean line between its “way of life” and its “religion.” The four aims come embedded in a world of metaphysics, practice and community. A framework can still be used without accepting every claim inside it.
@@ -145,3 +159,9 @@ The library is bigger than any one life. AI can help a person find their way int
 [^5]: Rajan, “Understanding the role and purpose of Guru in Hinduism”; ISKCON Educational Services, “Scripture and Guru.” The ISKCON page describes the guru as central to understanding scripture and transmission through *sampradaya*, and cites Bhagavad Gītā 4.2 and 4.34. Rajan describes different levels of guru, family gurus, multiple teachers at different stages, and the possibility of the inner guru when a physical teacher is unavailable. The Gītā's 4.34 recommends approaching a teacher with humility, inquiry and service; the “blind obedience” reading is explicitly rejected in the ISKCON page.
 
 [^6]: C.V. Rajan, “Understanding the role and purpose of Guru in Hinduism,” quoting Swami Sivananda: “The Guru can guide the student, clear his doubts, pave the way, remove the snares, pitfalls and obstacles and throw light on the path. But it is the disciple himself who has to walk every step in the spiritual path.” The same passage says, “The Guru cannot do Sadhana for the student.”
+
+[^7]: Giacomo Bonanno, *Game Theory: An Open Access Textbook*, 3rd ed. (2024), pp. 13–25, esp. pp. 19–25. Bonanno defines a game-frame by players, strategies, outcomes and an outcome function, then adds each player's ranking of outcomes; he explicitly warns that assuming players are selfish and greedy is a common mistake (p. 20). Page references follow the open-access PDF and the extracted notes.
+
+[^8]: Bonanno, *Game Theory*, pp. 84–90, 133 and 564–569. On backward induction, incredible threats and subgame-perfect equilibrium, see pp. 87–90 and 133; on reputation and credible signaling under incomplete information, see pp. 564–569.
+
+[^9]: Bonanno, *Game Theory*, pp. 524–529. The quotation at p. 524 distinguishes imperfect information (a player may not know previous choices) from incomplete information (a player “does not quite know what game she is playing”). For the Bayesian treatment of incomplete information, see pp. 527–529.
