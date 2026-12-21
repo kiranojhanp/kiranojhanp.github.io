@@ -1,10 +1,11 @@
 ---
-title: "AI Can Read the Library. It Cannot Be the Guru."
+title: "You Could Use Hinduism to Navigate Life"
 date: 2026-12-21
 draft: false
-summary: "Hinduism is a way of life with a vast library and a living teacher tradition. AI can lower the cost of reading it. It cannot replace the guru — and people of other faiths can use the framework without converting."
+summary: "Hinduism is a way of life with a vast library and a living teacher tradition. Its frameworks can help anyone navigate modern life, and AI can lower the cost of reading them — without replacing the guru."
 aliases:
   - /writing/four-dimensions-of-life/
+  - /writing/ai-can-read-the-library/
 ---
 
 Hinduism is usually introduced through its gods. There are many of them, with many names and forms, and the festivals and temples are hard to miss. That introduction is not wrong. It just makes Hinduism sound like a religion of beliefs.
@@ -68,15 +69,62 @@ The portable part is a discipline of attention. A person outside the tradition c
 
 Borrowing is not the same as extracting. It should come with attribution, context and respect for the people who kept the practice alive. Some practices belong to a lineage and require initiation or community; nobody is entitled to those just by reading about them. But a person does not have to become Hindu to learn from a Hindu framework, and a Hindu does not have to treat every framework as a rival. The point is to become more attentive to one's own life, not to collect traditions like souvenirs.
 
-## A small example
+## A real run of the skill
 
 The four aims are not only for renunciants. They are useful in ordinary decisions. A job offer is not only an artha question; it also changes what a person owes at home, how much space remains for kāma and whether the work serves something beyond status. A family obligation is not only a dharma question; it can be a source of kāma or a threat to the material base. The four aims make those dimensions visible without pretending they can be reduced to one score.
 
-That is the part of the problem AI can help with now. It can turn a messy daily brain dump into a small set of actions sorted by primary aim — but it cannot decide what the user's dharma is, what a relationship requires or whether a particular teaching is true. It can keep the map in front of the traveller.
+That is where AI can help now. The workflow built for this is a small Agent Skill: [purushartha-life-assistant](https://github.com/kiranojhanp/skills/tree/main/skills/purushartha-life-assistant). A `GOALS.md` names the current season and main aim. A daily dump is sorted into non-negotiables, main missions, side missions and a holding list. Every task gets one primary aim and, when useful, a secondary one. The skill does not edit goals, invent moral answers or pretend to be a spiritual teacher. It is a filing clerk for the four-aim framework.
 
-The workflow built for this is a small Agent Skill: [purushartha-life-assistant](https://github.com/kiranojhanp/skills/tree/main/skills/purushartha-life-assistant). A `GOALS.md` names the current season and main aim. A daily dump is sorted into non-negotiables, main missions, side missions and a holding list. Every task gets one primary aim and, when useful, a secondary one. The skill does not edit goals, invent moral answers or pretend to be a spiritual teacher. It is a filing clerk for the four-aim framework. It works for a Hindu, a Christian or a secular user because the labels are questions, not membership tests.
+This is not a mock-up. The Markdown below is the output of a fresh agent run using the published skill. The goals file:
 
-That is a narrow example of a larger point. AI can lower the cost of reading, comparing and applying the tradition's frameworks. It cannot supply the thing that made the guru–śiṣya relationship authoritative in the first place: a life that has been formed by the teaching and a relationship that is accountable to another person.
+```markdown
+season: build a base in the West
+main: artha
+
+non_negotiable:
+  - family
+
+side:
+  - kama: rest and relationships
+  - moksha: study and practice
+
+horizon:
+  - return to Nepal and live quietly in the Himalayas
+```
+
+The daily dump:
+
+```text
+Finish the invoice by Friday. Call home. Want to hike Saturday.
+Keep meaning to read one chapter before bed, then scroll instead.
+Worried about money again.
+```
+
+The output from the skill:
+
+```markdown
+# Today
+
+## Non-negotiables
+- [ ] Call home — dharma
+
+## Main missions
+- [ ] Finish the invoice by Friday — artha — fixed Friday deadline
+
+## Side missions
+- [ ] Hike Saturday — kama
+
+## Later
+- [ ] Read one chapter before bed — moksha
+
+## Notes
+- Worried about money again.
+- Bedtime reading keeps turning into scrolling.
+```
+
+The assistant extracted four actions, gave each a primary aim, put the family call above the paid work because family was a non-negotiable, kept the invoice as the main mission, moved the hike to a side mission and the reading to Later, and left the worry in Notes instead of turning it into a fake task. It did not decide whether the invoice mattered more than the family call. The goals file already made family non-negotiable; the user still has to decide what to do when both collide.
+
+The skill works for a Hindu, a Christian or a secular user because the labels are questions, not membership tests. It doesn't make the user a Hindu, and it doesn't make the model a guru. It just keeps the four aims in view long enough to make a list.
 
 ## What remains human
 
